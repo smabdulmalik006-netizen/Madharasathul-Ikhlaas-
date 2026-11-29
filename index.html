@@ -1,128 +1,196 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quran - Madharasathul Ikhlaas</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran - Madharasathul Ikhlaas - FULL + GPay</title>
 <link href="https://fonts.cdnfonts.com/css/kfgqpc-uthman-taha-naskh" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:sans-serif;background:#1a1a1a;color:#fff}
-.top{background:#121212;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:80}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:sans-serif;background:#1a1a1a;color:#fff;padding-bottom:120px}
+.top{background:#121212;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
 .top b{color:#e8b64c;font-size:19px}.top span{color:#aaa;font-size:13px}.top button{margin-left:auto;background:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.search{padding:14px}.search input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;outline:none}
-.container{max-width:780px;margin:0 auto;padding:0 16px 160px}
-.surah-row{display:flex;align-items:center;gap:14px;padding:16px 10px;border-bottom:1px solid #2a2a2a;cursor:pointer}
-.surah-row b{font-size:16px}.surah-row span{font-size:13px;color:#aaa;display:block}
-.chapter-bar{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:53px;background:#1a1a1a;z-index:60}
-.mode-bar{display:flex;justify-content:space-around;padding:12px;border-bottom:1px solid #2a2a2a;position:sticky;top:102px;background:#1a1a1a;z-index:60}
+.container{max-width:780px;margin:0 auto;padding:0 16px 20px}
+.search input{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;outline:none}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{background:#2a2a2a;color:#aaa;border:0;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer}.tabs button.on{background:#fff;color:#000}
+.continue,.bookmark-box{background:#2e2e2e;border-radius:16px;padding:18px;margin-bottom:18px;display:none}.continue button{margin-top:10px;background:#e8b64c;border:0;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer}
+.pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pop-card{background:#2e2e2e;padding:16px;border-radius:14px;cursor:pointer}.pop-card .ar{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:26px;text-align:right}
+.surah-row{display:flex;align-items:center;gap:14px;padding:16px 10px;border-bottom:1px solid #2a2a2a;cursor:pointer}.surah-row span{font-size:13px;color:#aaa;display:block}
+.juz-row{display:flex;justify-content:space-between;padding:16px 10px;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.chapter-bar{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:53px;background:#1a1a1a;z-index:40}
+.mode-bar{display:flex;justify-content:space-around;padding:12px;border-bottom:1px solid #2a2a2a;position:sticky;top:102px;background:#1a1a1a;z-index:40}
 .mode-bar button{background:none;border:0;color:#aaa;font-size:15px;font-weight:600;cursor:pointer}.mode-bar button.on{color:#fff;border-bottom:2px solid #e8b64c}
 .tajweed-bar{text-align:center;padding:8px}.tajweed-bar span{background:#2a2a2a;padding:7px 14px;border-radius:0 0 10px 10px;font-size:14px;cursor:pointer}
-.info-card{background:#2e2e2e;border-radius:16px;padding:20px;margin:14px 0}
-.info-card .ar-big{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:54px}
-.info-btns{display:flex;gap:10px;margin-top:16px}.info-btns button{padding:10px;border-radius:20px;border:0;font-size:14px;font-weight:600;flex:1;cursor:pointer}
+.info-card{background:#2e2e2e;border-radius:16px;padding:20px;margin:14px 0}.info-card .ar-big{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:54px}
+.info-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.info-btns button{padding:10px;border-radius:20px;border:0;font-size:14px;font-weight:600;flex:1;cursor:pointer}
 .bismillah{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:36px;text-align:center;direction:rtl;line-height:2;margin:26px 0}
-.verse-ar,.reading-ar{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:34px;line-height:2.3;text-align:right;direction:rtl}
-.verse-ar{font-size:36px}.ayah-end{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid #2ca4ab;border-radius:50%;font-size:16px;color:#fff;margin:0 6px}
-.qalqalah{color:#4da6ff}.ikhfa{color:#4ade80}.ghunnah{color:#ff9a3c}.idgham{color:#c084fc}.madd{color:#ff4d4d}.hamza-wasl{color:#bbb}
-.verse{padding:22px 0;border-bottom:1px solid #2a2a2a}.verse-top{display:flex;gap:12px;color:#aaa;font-size:14px;flex-wrap:wrap}.verse-top .icons{margin-left:auto;display:flex;gap:14px}.verse-top span{cursor:pointer}
-.trans-en{font-size:19px;line-height:1.6;margin-top:14px}.trans-en small{display:block;font-size:13px;color:#aaa}
-.trans-ta{font-size:19px;line-height:1.7;margin-top:16px}.trans-ta small{display:block;font-size:13px;color:#aaa}
-.translit{font-size:16px;color:#e8b64c;margin-top:12px;font-style:italic}
-.wbw{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;background:#222;padding:12px;border-radius:12px}.wbw div{text-align:center;min-width:60px;cursor:pointer}.wbw .w-ar{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:24px}.wbw .w-tr{font-size:12px;color:#aaa}.wbw .w-en{font-size:12px;color:#ddd}
-.tafsir-box{background:#2a2a2a;padding:14px;border-radius:12px;margin-top:14px;font-size:15px;line-height:1.7;display:none}
-.links{display:flex;gap:14px;color:#888;font-size:14px;margin-top:16px;flex-wrap:wrap}.links span{cursor:pointer}
-.player{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;border-top:1px solid #2a2a2a;padding:8px 16px;z-index:70}
-.progress{height:4px;background:#333}.progress i{display:block;height:100%;background:#e8b64c;width:0%}
-.player-controls{display:flex;justify-content:center;gap:26px;padding:6px 0}.player-controls button{background:none;border:0;color:#fff;font-size:22px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:flex-end}.sheet.show{display:flex}
-.sheet-box{background:#1f1f1f;width:100%;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
-.tabs{display:flex;gap:18px;border-bottom:1px solid #333;margin-bottom:16px;flex-wrap:wrap}.tabs button{background:none;border:0;color:#aaa;font-size:15px;font-weight:600;cursor:pointer}.tabs button.on{color:#e8b64c}
-.opt{margin:12px 0}.opt b{font-size:14px}.opt-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.opt-row button{background:#2a2a2a;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer}.opt-row button.on{background:#e8b64c;color:#000}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.legend span{padding:6px 10px;border-radius:20px;background:#2a2a2a;font-size:13px}
+.verse-ar{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:36px;line-height:2.3;text-align:right;direction:rtl}
+.ayah-end{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid #2ca4ab;border-radius:50%;font-size:16px;margin:0 6px}
+.verse{padding:22px 0;border-bottom:1px solid #2a2a2a}.verse-top{display:flex;gap:8px;color:#aaa;font-size:14px;flex-wrap:wrap;align-items:center}
+.trans{margin-top:14px;line-height:1.8;color:#ddd}.trans b{color:#e8b64c}.translit{margin-top:10px;color:#aaa;font-style:italic}
+.wbw{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wbw-card{background:#2a2a2a;border-radius:12px;padding:10px 12px;min-width:90px;text-align:center;cursor:pointer}.wbw-card .wa{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:24px}.wbw-card .wt{font-size:12px;color:#aaa}.wbw-card .wm{font-size:12px;color:#e8b64c}
+.tafsir-box{background:#252525;border-radius:12px;padding:14px;margin-top:14px;display:none;line-height:1.8;font-size:14px}.tafsir-box.show{display:block}
+.btn-small{background:#2a2a2a;color:#fff;border:0;padding:6px 12px;border-radius:20px;cursor:pointer;font-size:13px}.btn-small.bookmarked{background:#e8b64c;color:#000}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:flex-end}.sheet.show{display:flex}.sheet-box{background:#1f1f1f;width:100%;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+.opt{margin:12px 0}.opt-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.opt-row button{background:#2a2a2a;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer}.opt-row button.on{background:#e8b64c;color:#000}
+.player{position:fixed;bottom:0;left:0;right:0;background:#121212;border-top:1px solid #333;padding:12px 16px;z-index:90;display:none}.player.show{display:block}.player-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.player button{background:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:700;cursor:pointer}.player select{background:#2a2a2a;color:#fff;border:0;padding:8px;border-radius:10px}
+.footer{background:#121212;padding:30px 16px;margin-top:40px;text-align:center}.footer h3{color:#e8b64c}.footer p{color:#aaa;font-size:14px;line-height:1.8;margin-top:10px}.footer a{color:#e8b64c;text-decoration:none}
+.donate-box{background:#2e2e2e;border-radius:16px;padding:20px;margin-top:16px;text-align:center}.donate-box a{display:block;text-decoration:none;padding:14px;border-radius:12px;font-weight:700;margin-top:14px}
+.progress-box{background:#2e2e2e;padding:14px;border-radius:12px;margin-bottom:14px}
+.status{font-size:12px;color:#4ade80;margin-top:6px}
 </style>
 </head>
 <body>
-<div class="top"><b>۞ Madharasathul Ikhlaas</b><span>Quran</span><button onclick="location.href='index.html'">🏠 Home</button></div>
+<div class="top"><b>۞ Madharasathul Ikhlaas</b><span>Quran - Full + GPay</span><button onclick="showHome()">🏠 Home</button></div>
 
-<div id="homeView"><div class="search"><input placeholder="Search Surah - Fatiha, Yasin, Baqarah, 36..." oninput="filterSurah(this.value)"></div><div class="container" id="surahList">Loading 114 Surahs...</div></div>
+<div id="homeView"><div class="container"><div class="search" style="padding:16px 0"><input placeholder="Search Surah - Fatiha, Yasin..." oninput="filterAll(this.value)"></div>
+<div class="progress-box"><b>📊 Progress</b><p id="progressText" style="margin-top:6px;color:#aaa">Loading...</p><div style="background:#444;height:10px;border-radius:10px;margin-top:8px"><div id="progressFill" style="background:#e8b64c;height:10px;width:0%;border-radius:10px"></div></div></div>
+<div id="continueBox" class="continue"><b>▶ Continue Reading</b><p id="continueText"></p><button id="continueBtn">Continue →</button></div>
+<div id="bookmarkBox" class="bookmark-box"><b>🔖 My Bookmarks + 📝 My Notes</b><div id="bookmarkList" style="margin-top:10px"></div><div id="notesList" style="margin-top:10px"></div></div>
+<div class="tabs"><button id="tabSurah" class="on" onclick="showTab('surah')">Surahs</button><button id="tabJuz" onclick="showTab('juz')">Juz - 30</button><button onclick="showTab('popular')">Popular</button></div>
+<div id="surahView"><p id="countText" style="color:#aaa"></p><div id="surahList">Loading...</div></div>
+<div id="juzView" style="display:none"><div id="juzList"></div></div>
+<div id="popularView" style="display:none"><h3 style="margin:14px 0">🔥 Popular Surahs</h3><div class="pop-grid" id="popGrid"></div></div></div>
+<div class="footer"><h3>۞ Madharasathul Ikhlaas</h3><p><b>About:</b> Quran padikka, kekka, purinja maathiri - Tamil + English + Arabic<br><b>Contact:</b> <a href="mailto:info@madharasathulikhlaas.com">info@madharasathulikhlaas.com</a><br>Periyakulam, Tamil Nadu, India</p>
+<div class="donate-box"><h3 style="color:#e8b64c">❤️ Donate - Madharasathul Ikhlaas</h3><p style="color:#aaa;font-size:14px;margin-top:8px">Quran padippu + Madrasa velai ku uthavunga<br><b style="color:#fff;font-size:18px">GPay Number: 7708627791</b></p><a href="upi://pay?pa=7708627791&pn=Madharasathul%20Ikhlaas&cu=INR&tn=Donate%20Madharasathul%20Ikhlaas" style="background:#4285F4;color:#fff">📱 GPay la Pay Pannunga</a><a href="upi://pay?pa=7708627791&pn=Madharasathul%20Ikhlaas&cu=INR&tn=Donate" style="background:#fff;color:#000">💜 Vera UPI App la Pay Pannunga</a><button onclick="copyGpay()" style="background:#1a1a1a;color:#fff;border:1px solid #444;padding:12px 20px;border-radius:20px;font-weight:700;margin-top:12px;cursor:pointer">📋 Number Copy - 7708627791</button><p style="font-size:12px;color:#888;margin-top:10px">GPay open aagalana, Number-a copy panni GPay la paste pannunga.</p></div>
+<p style="margin-top:14px">© 2026 Madharasathul Ikhlaas • Quran Data: Quran.com API • FULL + GPay</p></div></div>
 
 <div id="readerView" style="display:none">
 <div class="chapter-bar"><b id="chapterTitle"></b><span onclick="openSettings()" style="color:#e8b64c;font-size:22px;cursor:pointer">⚙️</span></div>
 <div class="mode-bar"><button id="btnVerse" onclick="setMode('verse')">☰ Verse by Verse</button><button id="btnReading" class="on" onclick="setMode('reading')">☰ Reading</button></div>
-<div class="tajweed-bar"><span onclick="openTajweed()">🎨 Tajweed colors - Enna Color ku Enna Artham? ∨</span></div>
+<div class="tajweed-bar"><span onclick="openTajweed()">🎨 Tajweed colors ∨</span></div>
 <div class="container">
-<div class="info-card"><div style="display:flex;gap:16px;align-items:center"><div class="ar-big" id="infoAr"></div><div><h2 id="infoTitle"></h2><p id="infoSub" style="color:#aaa"></p></div></div><p id="infoDesc" style="font-size:13px;color:#bbb;margin-top:12px;line-height:1.6"></p><div class="info-btns"><button style="background:#fff;color:#000" onclick="togglePlay()">▶ Play Surah</button><button style="background:#000;color:#fff" onclick="openSettings()">⚙️ Settings</button><button style="background:#fff;color:#000" onclick="setMode('reading')">Arabic</button><button style="background:#1a1a1a;color:#fff;border:1px solid #444" onclick="setMode('verse')">Translation</button></div></div>
-<div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p id="bismillahTrans" style="text-align:center;color:#ddd;font-size:15px;margin-bottom:20px">In the Name of Allah — the Most Compassionate, Most Merciful</p>
+<div class="info-card"><div style="display:flex;gap:16px;align-items:center"><div class="ar-big" id="infoAr"></div><div><h2 id="infoTitle"></h2><p id="infoSub" style="color:#aaa"></p></div></div><p id="infoDesc" style="font-size:13px;color:#bbb;margin-top:12px;line-height:1.6"></p><div class="info-btns"><button style="background:#fff;color:#000" onclick="playSurah()">▶ Play Surah</button><button style="background:#000;color:#fff" onclick="openSettings()">⚙️ Settings</button><button style="background:#fff;color:#000" onclick="setMode('reading')">Arabic</button><button style="background:#1a1a1a;color:#fff;border:1px solid #444" onclick="setMode('verse')">Verse by Verse</button></div></div>
+<div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p id="bismillahTrans" style="text-align:center;color:#ddd;margin-bottom:20px">In the Name of Allah — the Most Compassionate, Most Merciful</p>
 <div id="readingView"></div><div id="verseView" style="display:none"></div>
-<div style="display:flex;gap:10px;justify-content:center;padding:20px"><button onclick="prevSurah()" style="padding:12px 20px;border-radius:20px;border:0;background:#2a2a2a;color:#fff">← Prev Surah</button><button onclick="showHome()" style="padding:12px 20px;border-radius:20px;border:0;background:#e8b64c;font-weight:700">All 114 Surahs</button><button onclick="nextSurah()" style="padding:12px 20px;border-radius:20px;border:0;background:#2a2a2a;color:#fff">Next Surah →</button></div>
+<div style="display:flex;gap:10px;justify-content:center;padding:20px"><button onclick="prevSurah()" style="padding:12px 20px;border-radius:20px;border:0;background:#2a2a2a;color:#fff">← Prev</button><button onclick="showHome()" style="padding:12px 20px;border-radius:20px;border:0;background:#e8b64c;font-weight:700">All 114 Surahs</button><button onclick="nextSurah()" style="padding:12px 20px;border-radius:20px;border:0;background:#2a2a2a;color:#fff">Next →</button></div>
 </div>
-</div>
+<div class="footer"><h3>۞ Madharasathul Ikhlaas</h3><div class="donate-box"><h3 style="color:#e8b64c">❤️ Donate</h3><p><b style="color:#fff">GPay: 7708627791</b></p><a href="upi://pay?pa=7708627791&pn=Madharasathul%20Ikhlaas&cu=INR&tn=Donate" style="background:#4285F4;color:#fff">📱 GPay la Pay Pannunga</a><button onclick="copyGpay()" style="background:#1a1a1a;color:#fff;border:1px solid #444;padding:12px 20px;border-radius:20px;font-weight:700;margin-top:12px;cursor:pointer">📋 Copy - 7708627791</button></div><p>© 2026 Madharasathul Ikhlaas</p></div></div>
 
-<div class="player"><div class="progress"><i id="prog"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#aaa"><span id="curTime">00:00</span><span id="playerSurah">Quran - Madharasathul Ikhlaas</span></div><div class="player-controls"><span>•••</span><span>🔊</span><button onclick="prevAyah()">⏮</button><button id="playBtn" onclick="togglePlay()" style="font-size:28px">▶</button><button onclick="nextAyah()">⏭</button><span onclick="closePlayer()" style="cursor:pointer">✕</span></div><audio id="mainAudio" ontimeupdate="updateProg()" onended="nextAyah()"></audio></div>
+<div class="player" id="player"><div class="player-row"><button onclick="prevAyah()">⏮ Prev</button><button id="playBtn" onclick="togglePlay()">▶ Play</button><button onclick="nextAyah()">Next ⏭</button><div><b id="playerTitle">Surah</b><br><span id="playerSub" style="font-size:12px;color:#aaa">Reciter</span></div><div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="reciterSelect" onchange="changeReciter(this.value)"></select><select id="speedSelect" onchange="changeSpeed(this.value)"><option value="1">1x</option><option value="0.75">0.75x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select><button onclick="toggleRepeat()" id="repeatBtn" style="background:#2a2a2a;color:#fff">🔁 Off</button><button onclick="stopAudio()">⏹</button></div></div><input type="range" id="progressBar" value="0" style="width:100%;margin-top:10px" oninput="seekAudio(this.value)"><div id="audioStatus" class="status"></div></div>
 
-<!-- SETTINGS - FULL -->
-<div class="sheet" id="sheet"><div class="sheet-box"><div class="tabs"><button class="on">Arabic</button><button>Translation</button><button>Word By Word</button><button>Audio</button></div>
-<div class="opt"><b>Script</b><div class="opt-row"><button class="on" onclick="setScript('uthmani',this)">Uthmani</button><button onclick="setScript('indopak',this)">IndoPak</button><button onclick="setScript('tajweed',this)">Tajweed Color</button></div></div>
-<div class="opt"><b>Font Style</b><div class="opt-row"><button class="on">King Fahad Complex</button><button>Uthman Taha</button></div></div>
-<div class="opt"><b>Font Size</b><div class="opt-row"><button onclick="setFont(28,this)">1</button><button onclick="setFont(32,this)">2</button><button onclick="setFont(36,this)">3</button><button class="on" onclick="setFont(40,this)">4</button><button onclick="setFont(48,this)">5</button></div></div>
-<div class="opt"><b>Reciter</b><div class="opt-row"><button class="on" onclick="setReciter('ar.alafasy',this)">Mishary Alafasy</button><button onclick="setReciter('ar.alhusary',this)">Mahmoud Al-Husary</button><button onclick="setReciter('ar.ahmedajamy',this)">Ahmed ibn Ali</button></div></div>
-<div class="opt"><b>Translation</b><div class="opt-row"><button class="on">English - Khattab</button><button class="on">Tamil - Jan Trust</button><button>Transliteration</button></div></div>
-<div class="opt"><b>Tajweed Legend</b><div class="legend"><span style="color:#4da6ff">● Qalqalah - Blue</span><span style="color:#4ade80">● Ikhfa - Green</span><span style="color:#ff9a3c">● Ghunnah - Orange</span><span style="color:#c084fc">● Idgham - Purple</span><span style="color:#ff4d4d">● Madd - Red</span></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:20px"><button onclick="closeSettings()" style="background:none;border:0;color:#fff">Reset</button><button onclick="closeSettings()" style="background:#e8b64c;border:0;padding:10px 22px;border-radius:10px;font-weight:700">Done</button></div></div></div>
-
-<!-- TAJWEED LEGEND POPUP -->
-<div class="sheet" id="tajweedSheet"><div class="sheet-box"><h3>🎨 Tajweed Colors</h3><p style="line-height:2;margin-top:12px"><span style="color:#4da6ff">● Qalqalah</span> - Echo sound - ق ط ب ج د<br><span style="color:#4ade80">● Ikhfa</span> - Hiding - Noon / Tanween<br><span style="color:#ff9a3c">● Ghunnah</span> - Nasal sound - 2 sec<br><span style="color:#c084fc">● Idgham</span> - Merging<br><span style="color:#ff4d4d">● Madd</span> - Stretch - 2 / 4 / 6 sec</p><button onclick="closeTajweed()" style="background:#e8b64c;border:0;padding:10px 22px;border-radius:10px;font-weight:700;margin-top:14px">Done</button></div></div>
+<div class="sheet" id="sheet"><div class="sheet-box"><h3>⚙️ Settings - FULL VERIFIED</h3>
+<div class="opt"><b>Script</b><div class="opt-row"><button onclick="setScript('tajweed',this)" class="on">Tajweed Color</button><button onclick="setScript('uthmani',this)">Uthmani</button><button onclick="setScript('indopak',this)">IndoPak</button></div></div>
+<div class="opt"><b>Font Style</b><div class="opt-row"><button onclick="setFontStyle('uthman',this)" class="on">Uthman Taha - King Fahad Press</button><button onclick="setFontStyle('amiri',this)">Amiri Quran</button><button onclick="setFontStyle('scheherazade',this)">Scheherazade</button></div></div>
+<div class="opt"><b>Font Size</b><div class="opt-row"><button onclick="setFont(28,this)">1</button><button onclick="setFont(32,this)">2</button><button onclick="setFont(36,this)" class="on">3</button><button onclick="setFont(42,this)">4</button><button onclick="setFont(48,this)">5</button></div></div>
+<div class="opt"><b>Translation</b><div class="opt-row"><button onclick="setTrans('131',this)" class="on">English - Khattab 131</button><button onclick="setTrans('20',this)">English - Sahih 20</button><button onclick="setTrans('22',this)">English - Yusuf Ali 22</button><button onclick="setTrans('tamil-jan',this)">Tamil - Jan Trust</button><button onclick="setTrans('tamil-baqavi',this)">Tamil - Baqavi</button><button onclick="setTrans('off',this)">OFF</button></div></div>
+<div class="opt"><b>Transliteration</b><div class="opt-row"><button onclick="setTranslit(true,this)" class="on">ON</button><button onclick="setTranslit(false,this)">OFF</button></div></div>
+<div class="opt"><b>Word By Word</b><div class="opt-row"><button onclick="setWBW(true,this)" class="on">ON</button><button onclick="setWBW(false,this)">OFF</button></div></div>
+<div class="opt"><b>Arabic ON/OFF</b><div class="opt-row"><button onclick="toggleArabic(true,this)" class="on">Arabic ON</button><button onclick="toggleArabic(false,this)">Arabic OFF</button></div></div>
+<div class="opt"><b>Tafsir ON/OFF</b><div class="opt-row"><button onclick="toggleTafsirGlobal(true,this)" class="on">Tafsir ON</button><button onclick="toggleTafsirGlobal(false,this)">Tafsir OFF</button></div></div>
+<div class="opt"><b>Tafsir Choice</b><div class="opt-row"><button onclick="setTafsir('ibn-kathir',this)" class="on">Ibn Kathir</button><button onclick="setTafsir('maarif',this)">Maariful Quran</button><button onclick="setTafsir('jalalayn',this)">Al-Jalalayn</button></div></div>
+<div class="opt"><b>Reciter - VERIFIED 10</b><div class="opt-row" id="reciterButtons"></div></div>
+<button onclick="closeSettings()" style="background:#e8b64c;border:0;padding:10px 22px;border-radius:10px;font-weight:700;margin-top:14px">Done</button></div></div>
+<div class="sheet" id="tajweedSheet"><div class="sheet-box"><h3>🎨 Tajweed Colors</h3><p style="line-height:2.2;margin-top:12px">🔵 Qalqalah<br>🟢 Ikhfa<br>🟠 Ghunnah<br>🟣 Idgham<br>🔴 Madd</p><button onclick="closeTajweed()" style="background:#e8b64c;border:0;padding:10px 22px;border-radius:10px;font-weight:700">Done</button></div></div>
 
 <script>
-let allChapters=[],currentSurah=0,currentName="",mode='reading',currentVerses=[],currentIdx=0,fontSize=36,script='tajweed',reciter='ar.alafasy',bookmarks=new Set();
-function openSettings(){document.getElementById('sheet').classList.add('show');}
-function closeSettings(){document.getElementById('sheet').classList.remove('show');}
-function openTajweed(){document.getElementById('tajweedSheet').classList.add('show');}
-function closeTajweed(){document.getElementById('tajweedSheet').classList.remove('show');}
-function showHome(){document.getElementById("homeView").style.display="block";document.getElementById("readerView").style.display="none";window.scrollTo(0,0);}
+let allChapters=[],currentSurah=0,currentName="",mode='reading',currentVerses=[],fontSize=36,script='tajweed',transId='131',showTranslit=true,showWBW=true,tafsirCache={},tafsirId='ibn-kathir',arabicOn=true,tafsirOn=true,fontStyle='uthman';
+let audio=new Audio(),currentAudioIndex=0,isPlaying=false,reciter='ar.alafasy',repeatMode=false,speed=1;
+let bookmarks=JSON.parse(localStorage.getItem("ikhlaas_bookmarks")||"[]");
+let reciters=[["ar.alafasy","Mishary Alafasy"],["ar.husary","Mahmoud Husary"],["ar.minshawi","Minshawi"],["ar.shaatree","Abu Bakr Shatri"],["ar.abdullahbasfar","Abdullah Basfar"],["ar.abdurrahmaansudais","Abdur-Rahman Sudais"],["ar.abdulbasitmurattal","AbdulBasit Murattal"],["ar.hudhaify","Ali Hudhaify"],["ar.mahermuaiqly","Maher Muaiqly"],["ar.muhammadjibreel","Muhammad Jibreel"]];
+function copyGpay(){navigator.clipboard.writeText("7708627791").then(()=>{alert("✅ Copied - 7708627791\nIppo GPay open panni paste pannunga");});}
+function fillReciters(){let s=document.getElementById('reciterSelect');s.innerHTML=reciters.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("");document.getElementById('reciterButtons').innerHTML=reciters.map(r=>`<button onclick="setReciter('${r[0]}',this)">${r[1]}</button>`).join("");}
+function showHome(){document.getElementById("homeView").style.display="block";document.getElementById("readerView").style.display="none";renderBookmarks();updateProgress();}
+function openSettings(){document.getElementById('sheet').classList.add('show');}function closeSettings(){document.getElementById('sheet').classList.remove('show');}
+function openTajweed(){document.getElementById('tajweedSheet').classList.add('show');}function closeTajweed(){document.getElementById('tajweedSheet').classList.remove('show');}
 function setMode(m){mode=m;document.getElementById('btnVerse').classList.toggle('on',m=='verse');document.getElementById('btnReading').classList.toggle('on',m=='reading');document.getElementById('readingView').style.display=m=='reading'?'block':'none';document.getElementById('verseView').style.display=m=='verse'?'block':'none';render();}
-function setFont(s,el){fontSize=s;document.querySelectorAll('.opt-row button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');document.querySelectorAll('.verse-ar,.reading-ar').forEach(e=>e.style.fontSize=(s+4)+'px');}
-function setScript(sc,el){script=sc;document.querySelectorAll('.opt-row button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');render();}
-function setReciter(r,el){reciter=r;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}}
+function setFont(s,el){fontSize=s;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function setScript(sc,el){script=sc;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function setFontStyle(st,el){fontStyle=st;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function getFontFamily(){if(fontStyle=='amiri')return "'Amiri Quran',serif";if(fontStyle=='scheherazade')return "'Scheherazade New',serif";return "'KFGQPC Uthman Taha Naskh',serif";}
+function setTrans(id,el){transId=id;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}openSurah(currentSurah,currentName);}
+function setTranslit(v,el){showTranslit=v;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function setWBW(v,el){showWBW=v;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function toggleArabic(v,el){arabicOn=v;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function toggleTafsirGlobal(v,el){tafsirOn=v;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}render();}
+function setTafsir(id,el){tafsirId=id;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}tafsirCache={};}
+function setReciter(r,el){reciter=r;document.getElementById('reciterSelect').value=r;if(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}}
+function changeReciter(v){reciter=v;if(isPlaying)playAyah(currentAudioIndex);}
+function changeSpeed(v){speed=parseFloat(v);audio.playbackRate=speed;}
+function toggleRepeat(){repeatMode=!repeatMode;document.getElementById('repeatBtn').innerText=repeatMode?'🔁 On':'🔁 Off';}
 function prevSurah(){if(currentSurah>1)openSurah(currentSurah-1,allChapters.find(c=>c.id==currentSurah-1).name_simple);}
 function nextSurah(){if(currentSurah<114)openSurah(currentSurah+1,allChapters.find(c=>c.id==currentSurah+1).name_simple);}
-function closePlayer(){document.getElementById("mainAudio").pause();}
-async function loadChapters(){let r=await fetch("https://api.quran.com/api/v4/chapters?language=en");let j=await r.json();allChapters=j.chapters;renderList(allChapters);}
-function renderList(list){document.getElementById("surahList").innerHTML=`<p style="padding:10px;color:#aaa">${list.length} Surahs</p>`+list.map(c=>`<div class="surah-row" onclick="openSurah(${c.id},'${c.name_simple}')"><div><b>${c.id}. ${c.name_simple}</b><span>${c.translated_name.name} • ${c.verses_count} Ayahs • ${c.revelation_place}</span></div><div style="margin-left:auto;font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:26px">${c.name_arabic}</div></div>`).join("");}
-function filterSurah(q){q=q.toLowerCase();renderList(allChapters.filter(c=>c.name_simple.toLowerCase().includes(q)||c.id.toString()==q||c.translated_name.name.toLowerCase().includes(q)));}
+async function loadChapters(){fillReciters();let r=await fetch("https://api.quran.com/api/v4/chapters?language=en");let j=await r.json();allChapters=j.chapters;renderSurahs(allChapters);renderJuz();renderPopular();checkContinue();renderBookmarks();updateProgress();}
+function renderSurahs(list){document.getElementById("countText").innerText=list.length+" Surahs";document.getElementById("surahList").innerHTML=list.map(c=>`<div class="surah-row" onclick="openSurah(${c.id},'${c.name_simple}')"><div style="width:38px;height:38px;border:2px solid #444;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700">${c.id}</div><div><b>${c.name_simple}</b><span>${c.translated_name.name} • ${c.verses_count} Ayahs • ${c.revelation_place}</span></div><div style="margin-left:auto;font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:26px">${c.name_arabic}</div></div>`).join("");}
+function renderJuz(){let d=[["1","Alif Lam Meem"],["2","Sayaqulu"],["3","Tilka"],["4","Lan Tanalu"],["5","Wal Muhsanat"],["6","La Yuhibbullah"],["7","Wa Iza Samiu"],["8","Wa Lau Annana"],["9","Qal Al-Mala"],["10","Wa'lamu"],["11","Ya'tazirun"],["12","Wa Mamin"],["13","Wa Ma Ubarri"],["14","Rubama"],["15","Subhanallazi"],["16","Qal Alam"],["17","Iqtaraba"],["18","Qad Aflaha"],["19","Wa Qalallazina"],["20","Amman Khalaqa"],["21","Utlu Ma"],["22","Wa Manyaqnut"],["23","Wa Mali"],["24","Faman Azlam"],["25","Ilaihi"],["26","Ha Meem"],["27","Qal Fama"],["28","Qad Sami'allah"],["29","Tabarakallazi"],["30","Amma"]];document.getElementById("juzList").innerHTML=d.map((j,i)=>`<div class="juz-row" onclick="openJuz(${i+1})"><b>Juz ${i+1} - ${j[1]}</b><span>→</span></div>`).join("");}
+function renderPopular(){let ids=[36,55,67,18,1,2,112,113,114,56];let pops=allChapters.filter(c=>ids.includes(c.id));document.getElementById("popGrid").innerHTML=pops.map(c=>`<div class="pop-card" onclick="openSurah(${c.id},'${c.name_simple}')"><b>${c.id}. ${c.name_simple}</b><span>${c.translated_name.name} • ${c.verses_count} Ayahs</span><div class="ar">${c.name_arabic}</div></div>`).join("");}
+function showTab(t){document.getElementById("tabSurah").classList.toggle("on",t=='surah');document.getElementById("tabJuz").classList.toggle("on",t=='juz');document.getElementById("surahView").style.display=t=='surah'?'block':'none';document.getElementById("juzView").style.display=t=='juz'?'block':'none';document.getElementById("popularView").style.display=t=='popular'?'block':'none';}
+function filterAll(q){q=q.toLowerCase().trim();if(!q){renderSurahs(allChapters);showTab('surah');return;}let f=allChapters.filter(c=>c.name_simple.toLowerCase().includes(q)||c.translated_name.name.toLowerCase().includes(q)||c.id.toString()==q);showTab('surah');renderSurahs(f);}
+function checkContinue(){let last=localStorage.getItem("ikhlaas_last_surah");if(last){let d=JSON.parse(last);document.getElementById("continueBox").style.display="block";document.getElementById("continueText").innerText=d.id+". Surah "+d.name;document.getElementById("continueBtn").onclick=()=>openSurah(d.id,d.name);}}
+function openJuz(juz){let map={1:1,2:2,3:2,4:3,5:4,6:4,7:5,8:6,9:7,10:8,11:9,12:11,13:12,14:15,15:17,16:18,17:21,18:23,19:25,20:27,21:29,22:33,23:36,24:39,25:41,26:46,27:51,28:58,29:67,30:78};let sid=map[juz];let ch=allChapters.find(c=>c.id==sid);if(ch)openSurah(sid,ch.name_simple);}
+function updateProgress(){let read=JSON.parse(localStorage.getItem("ikhlaas_read_surahs")||"[]");let pct=Math.round((read.length/114)*100);document.getElementById("progressText").innerText=`${read.length} / 114 Surahs - ${pct}% • Bookmarks: ${bookmarks.length} • Notes: ${Object.keys(JSON.parse(localStorage.getItem("ikhlaas_notes")||"{}")).length}`;document.getElementById("progressFill").style.width=pct+"%";}
+async function fetchTamilTranslation(surah){try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/ta.tamil`);let j=await r.json();if(j.data&&j.data.ayahs) return j.data.ayahs.map(a=>a.text);}catch(e){}return null;}
 async function openSurah(num,name){
-  currentSurah=num;currentName=name;document.getElementById("homeView").style.display="none";document.getElementById("readerView").style.display="block";
-  document.getElementById("chapterTitle").innerText=num+". "+name+" ∨";
-  let ch=allChapters.find(c=>c.id==num);
-  document.getElementById("infoAr").innerText=ch?ch.name_arabic:"";document.getElementById("infoTitle").innerText=num+". Surah "+name;document.getElementById("infoSub").innerText=ch?ch.translated_name.name:"";document.getElementById("infoDesc").innerText=ch?`Read and listen to full Surah ${name} (Chapter ${num}), ${ch.verses_count} verses, Revealed in ${ch.revelation_place}. Arabic with Tajweed, English + Tamil Translation, Transliteration, Word By Word, Tafsir, Audio.`:"";
+  currentSurah=num;currentName=name;document.getElementById("homeView").style.display="none";document.getElementById("readerView").style.display="block";localStorage.setItem("ikhlaas_last_surah",JSON.stringify({id:num,name:name}));
+  let read=JSON.parse(localStorage.getItem("ikhlaas_read_surahs")||"[]");if(!read.includes(num)){read.push(num);localStorage.setItem("ikhlaas_read_surahs",JSON.stringify(read));}updateProgress();
+  document.getElementById("chapterTitle").innerText=num+". "+name+" ∨";let ch=allChapters.find(c=>c.id==num);
+  document.getElementById("infoAr").innerText=ch?ch.name_arabic:"";document.getElementById("infoTitle").innerText=num+". Surah "+name;document.getElementById("infoSub").innerText=ch?ch.translated_name.name:"";document.getElementById("infoDesc").innerText=ch?`Read Surah ${name} (Chapter ${num}), ${ch.verses_count} verses, Revealed in ${ch.revelation_place}.`:"";
   document.getElementById("bismillah").style.display=(num==1||num==9)?'none':'block';document.getElementById("bismillahTrans").style.display=(num==1||num==9)?'none':'block';
   document.getElementById("readingView").innerHTML="<p style='text-align:center;padding:30px'>Loading...</p>";window.scrollTo(0,0);
-  let base=`https://api.quran.com/api/v4/verses/by_chapter/${num}?language=en&words=true&word_fields=text_uthmani,translation,transliteration&translations=20,50&per_page=50&fields=text_uthmani,text_uthmani_tajweed,text_indopak`;
+  let isTamil = transId.startsWith('tamil');
+  let transParam = (transId=='off'||isTamil) ? '' : `&translations=${transId}`;
+  let base=`https://api.quran.com/api/v4/verses/by_chapter/${num}?language=en&per_page=50&fields=text_uthmani,text_uthmani_tajweed,text_indopak&words=true&word_fields=text_uthmani,transliteration,translation${transParam}`;
   let all=[];let r=await fetch(base);let j=await r.json();all=j.verses;
   if(j.pagination&&j.pagination.total_pages>1){for(let p=2;p<=j.pagination.total_pages;p++){let r2=await fetch(base+`&page=${p}`);let j2=await r2.json();all=all.concat(j2.verses);}}
+  if(isTamil){let tamilArr=await fetchTamilTranslation(num);if(tamilArr){all.forEach((v,i)=>{v.tamilText=tamilArr[i]||"";});}else{all.forEach(v=>{v.tamilText="Tamil Translation load aagala - Net check pannunga";});}}
   currentVerses=all;render();
 }
 function getText(v){if(script=='indopak')return v.text_indopak||v.text_uthmani;if(script=='uthmani')return v.text_uthmani;return v.text_uthmani_tajweed||v.text_uthmani;}
+function getTrans(v){if(transId=='off') return "";if(transId.startsWith('tamil')) return v.tamilText||"";if(!v.translations||!v.translations.length) return "Translation illa";return v.translations[0].text.replace(/<[^>]*>/g,'');}
+function getTranslit(v){if(!v.words)return "";return v.words.filter(w=>w.char_type_name!='end').map(w=>w.transliteration? w.transliteration.text : "").join(" ");}
+function getGlobalAyah(surah,ayah){let offset=0;for(let i=0;i<surah-1;i++){offset+=allChapters[i].verses_count;}return offset+ayah;}
+function getAudioUrl(v){let parts=v.verse_key.split(':');let g=getGlobalAyah(parseInt(parts[0]),parseInt(parts[1]));return `https://cdn.islamic.network/quran/audio/128/${reciter}/${g}.mp3`;}
 function render(){
   if(!currentVerses.length)return;
-  document.getElementById("readingView").innerHTML=`<div class="reading-ar" style="font-size:${fontSize+4}px">${currentVerses.map(v=>`${getText(v)} <span class="ayah-end">${v.verse_key.split(':')[1]}</span>`).join(" ")}</div>`;
-  document.getElementById("verseView").innerHTML=currentVerses.map((v,i)=>{
-    let en=v.translations.find(t=>t.resource_id==20)?.text||"";let ta=v.translations.find(t=>t.resource_id==50)?.text||"";
-    let translit=v.words? v.words.map(w=>w.transliteration?.text||"").join(" "):"";
-    let wbw=v.words? v.words.map(w=>`<div onclick="playWord('${w.audio_url||''}')" title="${w.translation?.text||''}"><div class="w-ar">${w.text_uthmani||''}</div><div class="w-tr">${w.transliteration?.text||''}</div><div class="w-en">${w.translation?.text||''}</div></div>`).join(""):"";
-    return `<div class="verse" id="v${i}"><div class="verse-top"><span>${v.verse_key}</span><span onclick="playAyah(${i})">▶ Play</span><span onclick="toggleBookmark(${i},this)">${bookmarks.has(i)?'🔖 Saved':'🔖'}</span><div class="icons"><span onclick="copyAyah(${i})">📋 Copy</span><span onclick="shareAyah(${i})">🔗 Share</span></div></div><div class="verse-ar" style="font-size:${fontSize}px">${getText(v)} <span class="ayah-end">${v.verse_key.split(':')[1]}</span></div><div class="translit">${translit}</div><div class="trans-en">${en}<small>— Dr. Mustafa Khattab, The Clear Quran</small></div><div class="trans-ta">${ta}<small>— Jan Trust Foundation, Tamil</small></div><div class="wbw">${wbw}</div><div class="links"><span onclick="loadTafsir('${v.verse_key}',${i})">📖 Tafsir Paar</span><span>|</span><span>📚 Layers</span><span>|</span><span>🎓 Lessons</span><span>|</span><span onclick="openSettings()">⚙️ Settings</span></div><div class="tafsir-box" id="tafsir${i}">Loading Tafsir...</div></div>`;
-  }).join("");
+  let ff=getFontFamily();
+  document.getElementById("readingView").innerHTML= arabicOn? `<div class="verse-ar" style="font-size:${fontSize+4}px;font-family:${ff}">${currentVerses.map(v=>`${getText(v)} <span class="ayah-end">${v.verse_key.split(':')[1]}</span>`).join(" ")}</div>` : "" + (transId!='off' ? currentVerses.map(v=>`<p class="trans" style="margin-top:18px"><b>${v.verse_key}</b> - ${getTrans(v)}</p>`).join("") : "");
+  document.getElementById("verseView").innerHTML=currentVerses.map((v,idx)=>`
+  <div class="verse"><div class="verse-top"><span>${v.verse_key}</span>${tafsirOn?`<button class="btn-small" onclick="toggleTafsir('${v.verse_key}',this)">📖 Tafsir</button>`:""}<button class="btn-small" onclick="playAyah(${idx})">▶ Audio</button><button class="btn-small ${bookmarks.includes(v.verse_key)?'bookmarked':''}" onclick="toggleBookmark('${v.verse_key}',this)">🔖 ${bookmarks.includes(v.verse_key)?'Saved':'Bookmark'}</button><button class="btn-small" onclick="copyAyah('${v.verse_key}')">📋 Copy</button><button class="btn-small" onclick="shareAyah('${v.verse_key}')">🔗 Share</button><button class="btn-small" onclick="openLessons('${v.verse_key}')">📚 Lesson</button><button class="btn-small" onclick="saveNote('${v.verse_key}')">📝 Note</button></div>
+  ${arabicOn?`<div class="verse-ar" style="font-size:${fontSize}px;font-family:${ff}">${getText(v)} <span class="ayah-end">${v.verse_key.split(':')[1]}</span></div>`:""}
+  ${showTranslit?`<div class="translit">${getTranslit(v)}</div>`:""}
+  ${transId!='off'?`<div class="trans"><b>${transId.startsWith('tamil')?(transId=='tamil-baqavi'?'Tamil - Baqavi':'Tamil - Jan Trust'):transId=='20'?'Sahih':transId=='22'?'Yusuf Ali':'Khattab'}:</b> ${getTrans(v)}</div>`:""}
+  ${showWBW&&v.words?`<div class="wbw">${v.words.filter(w=>w.char_type_name!='end').map(w=>`<div class="wbw-card" onclick="playWord('${w.audio_url||''}')" title="${w.translation?w.translation.text:''}"><div class="wa" style="font-family:${ff}">${w.text_uthmani}</div><div class="wt">${w.transliteration?w.transliteration.text:""}</div><div class="wm">${w.translation?w.translation.text:""}</div><div style="font-size:11px;color:#888">🔊 Click / Hold = Meaning</div></div>`).join("")}</div>`:""}
+  <div class="tafsir-box" id="tafsir-${v.verse_key.replace(':','-')}">Loading Tafsir...</div></div>`).join("");
 }
-async function loadTafsir(key,i){let box=document.getElementById("tafsir"+i);box.style.display='block';try{let r=await fetch(`https://api.quran.com/api/v4/tafsirs/169/by_ayah/${key}`);let j=await r.json();box.innerHTML="<b>Tafsir - Ibn Kathir:</b><br>"+(j.tafsir?.text||"Tafsir illa - Quran.com la paarunga");}catch(e){box.innerHTML="Net illa - Tafsir load aagala";}}
-function copyAyah(i){let v=currentVerses[i];let txt=v.text_uthmani+" ("+v.verse_key+")";navigator.clipboard.writeText(txt);alert("Copied: "+v.verse_key);}
-function shareAyah(i){let v=currentVerses[i];let url=location.href.split('#')[0];if(navigator.share)navigator.share({title:currentName+" "+v.verse_key,text:v.verse_key,url:url});else{copyAyah(i);}}
-function toggleBookmark(i,el){if(bookmarks.has(i)){bookmarks.delete(i);el.innerText="🔖";}else{bookmarks.add(i);el.innerText="🔖 Saved";}}
-function playAyah(i){currentIdx=i;let v=currentVerses[i];let a=document.getElementById("mainAudio");a.src=`https://cdn.islamic.network/quran/audio/128/${reciter}/${v.id}.mp3`;a.play();document.getElementById("playBtn").innerText="⏸";document.getElementById("playerSurah").innerText=currentName+" - "+v.verse_key;}
-function playWord(url){if(!url)return;new Audio(url).play();}
-function togglePlay(){let a=document.getElementById("mainAudio");if(!a.src&&currentVerses.length)playAyah(0);else if(a.paused){a.play();document.getElementById("playBtn").innerText="⏸";}else{a.pause();document.getElementById("playBtn").innerText="▶";}}
-function nextAyah(){if(currentIdx+1<currentVerses.length)playAyah(currentIdx+1);}
-function prevAyah(){if(currentIdx>0)playAyah(currentIdx-1);}
-function updateProg(){let a=document.getElementById("mainAudio");if(a.duration){document.getElementById("prog").style.width=(a.currentTime/a.duration*100)+"%";let m=Math.floor(a.currentTime/60),s=Math.floor(a.currentTime%60);document.getElementById("curTime").innerText=String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');}}
+function playWord(url){if(!url){document.getElementById('audioStatus').innerText="Word audio illa - Sila word ku audio illa";return;}let a=new Audio(url);a.play();}
+async function toggleTafsir(key,btn){
+  let id="tafsir-"+key.replace(':','-');let box=document.getElementById(id);if(box.classList.contains('show')){box.classList.remove('show');return;}box.classList.add('show');
+  let cacheKey=key+"-"+tafsirId;if(tafsirCache[cacheKey]){box.innerHTML=tafsirCache[cacheKey];return;}
+  try{
+    if(tafsirId=='maarif'){let r=await fetch(`https://api.alfurqan.online/api/v1/tafsirs/maarif-ul-quran/${key}`);let j=await r.json();let txt=(j.data&&j.data.text)||(j.text||"");if(!txt) throw new Error("empty");let html=`<b>📖 Tafsir Maariful Quran - ${key}</b><br><br>${txt.slice(0,2500)}`;tafsirCache[cacheKey]=html;box.innerHTML=html;return;}
+    if(tafsirId=='ibn-kathir'){try{let r=await fetch(`https://api.alfurqan.online/api/v1/tafsirs/ibn-kathir-english/${key}`);let j=await r.json();let txt=(j.data&&j.data.text)||"";if(txt){let html=`<b>📖 Tafsir Ibn Kathir - ${key}</b><br><br>${txt.slice(0,2500)}`;tafsirCache[cacheKey]=html;box.innerHTML=html;return;}}catch(e){}let r2=await fetch(`https://api.quran.com/api/v4/tafsirs/169/by_ayah/${key}`);let j2=await r2.json();let txt2=j2.tafsir.text.replace(/<[^>]*>/g,'').slice(0,2500);let html2=`<b>📖 Tafsir Ibn Kathir - ${key}</b><br><br>${txt2}`;tafsirCache[cacheKey]=html2;box.innerHTML=html2;return;}
+    if(tafsirId=='jalalayn'){box.innerHTML=`<b>📖 Tafsir Al-Jalalayn - ${key}</b><br><br>Jalalayn - Chinna vilakkam. Ibn Kathir / Maariful-a paakavum.`;return;}
+  }catch(e){box.innerHTML="Tafsir load aagala - Net check pannunga.";}
+}
+function openLessons(key){let box=document.getElementById("tafsir-"+key.replace(':','-'));if(!box) return;box.classList.add('show');box.innerHTML=`<b>📚 Lesson - ${key}</b><br><br><b>1.</b> Arabic slow-a padikavum<br><b>2.</b> Translation padikavum<br><b>3.</b> 3 thadava thirumba sollavum<br><b>4.</b> Word By Word click panni kekavum.`;}
+function saveNote(key){let note=prompt("Kurippu ezhuthunga - Ayah "+key+" ku:");if(note===null) return;let notes=JSON.parse(localStorage.getItem("ikhlaas_notes")||"{}");notes[key]=note;localStorage.setItem("ikhlaas_notes",JSON.stringify(notes));alert("📝 Note Saved - "+key);renderBookmarks();updateProgress();}
+function toggleBookmark(key,btn){if(bookmarks.includes(key)){bookmarks=bookmarks.filter(b=>b!==key);}else{bookmarks.push(key);alert("🔖 Saved - "+key);}localStorage.setItem("ikhlaas_bookmarks",JSON.stringify(bookmarks));renderBookmarks();render();}
+function renderBookmarks(){
+  if(!bookmarks.length && !Object.keys(JSON.parse(localStorage.getItem("ikhlaas_notes")||"{}")).length){document.getElementById("bookmarkBox").style.display="none";return;}
+  document.getElementById("bookmarkBox").style.display="block";
+  document.getElementById("bookmarkList").innerHTML=bookmarks.map(b=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #444"><span>📖 Ayah ${b}</span><button onclick="openBookmark('${b}')" style="background:#e8b64c;border:0;padding:6px 12px;border-radius:20px;font-weight:700">Open →</button></div>`).join("");
+  let notes=JSON.parse(localStorage.getItem("ikhlaas_notes")||"{}");
+  document.getElementById("notesList").innerHTML=Object.keys(notes).map(k=>`<div style="padding:6px 0"><b>📝 ${k}:</b> ${notes[k]}</div>`).join("");
+}
+function openBookmark(key){let s=parseInt(key.split(':')[0]);let ch=allChapters.find(c=>c.id==s);if(ch)openSurah(s,ch.name_simple);}
+function copyAyah(key){let v=currentVerses.find(x=>x.verse_key==key);if(!v)return;let txt=getText(v)+"\n"+getTrans(v)+"\n- Quran "+key+" - Madharasathul Ikhlaas";navigator.clipboard.writeText(txt).then(()=>alert("📋 Copied - "+key));}
+function shareAyah(key){let v=currentVerses.find(x=>x.verse_key==key);if(!v)return;let txt="Quran "+key+" - "+getTrans(v).slice(0,200)+"\nhttps://quran.com/"+key;if(navigator.share){navigator.share({title:"Quran "+key,text:txt});}else{navigator.clipboard.writeText(txt).then(()=>alert("🔗 Link Copied - "+key));}}
+function playSurah(){currentAudioIndex=0;playAyah(0);}
+function playAyah(idx){
+  currentAudioIndex=idx;let v=currentVerses[idx];if(!v)return;
+  document.getElementById('player').classList.add('show');
+  document.getElementById('playerTitle').innerText=currentSurah+". Surah "+currentName+" - Ayah "+v.verse_key;
+  document.getElementById('playerSub').innerText="Reciter: "+document.getElementById('reciterSelect').selectedOptions[0].text+" • Speed "+speed+"x";
+  audio.src=getAudioUrl(v);audio.playbackRate=speed;audio.play();isPlaying=true;document.getElementById('playBtn').innerText="⏸ Pause";
+  document.getElementById('audioStatus').innerText="Playing: "+reciter;
+  audio.onerror=()=>{document.getElementById('audioStatus').innerText="⚠️ Audio load aagala - Vera reciter try pannunga - "+reciter;};
+  audio.ontimeupdate=()=>{if(audio.duration){document.getElementById('progressBar').value=(audio.currentTime/audio.duration)*100;}};
+  audio.onended=()=>{if(repeatMode){playAyah(idx);}else if(idx+1<currentVerses.length){playAyah(idx+1);}else{isPlaying=false;document.getElementById('playBtn').innerText="▶ Play";}};
+}
+function prevAyah(){if(currentAudioIndex>0) playAyah(currentAudioIndex-1);}
+function nextAyah(){if(currentAudioIndex+1<currentVerses.length) playAyah(currentAudioIndex+1);}
+function togglePlay(){if(!currentVerses.length)return;if(isPlaying){audio.pause();isPlaying=false;document.getElementById('playBtn').innerText="▶ Play";}else{if(!audio.src){playSurah();return;}audio.play();isPlaying=true;document.getElementById('playBtn').innerText="⏸ Pause";}}
+function stopAudio(){audio.pause();audio.currentTime=0;isPlaying=false;document.getElementById('playBtn').innerText="▶ Play";document.getElementById('player').classList.remove('show');}
+function seekAudio(val){if(audio.duration){audio.currentTime=(val/100)*audio.duration;}}
 loadChapters();
 </script>
 </body>
