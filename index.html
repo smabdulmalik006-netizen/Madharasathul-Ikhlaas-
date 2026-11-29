@@ -1,117 +1,121 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tajweed Quran - Madharasathul Ikhlaas</title>
+<title>Quran - Madharasathul Ikhlaas</title>
+<link href="https://fonts.cdnfonts.com/css/kfgqpc-uthman-taha-naskh" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:sans-serif;background:#f5f5f5}
-.top{background:#1a2530;color:white;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-.top h2{font-size:20px}.top p{font-size:12px;opacity:.7}
-.home-btn{background:white;color:#1a2530;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer}
-.tabs{display:flex;gap:8px;padding:12px;max-width:700px;margin:0 auto}
-.tabs button{flex:1;padding:12px;border:0;border-radius:10px;background:#ddd;font-weight:bold;cursor:pointer}
-.tabs button.on{background:#1a2530;color:white}
-.search{padding:0 14px 14px;max-width:700px;margin:0 auto}
-.search input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px;outline:none}
-.list{padding:0 14px 20px;max-width:700px;margin:0 auto}
-.surah{background:white;border-radius:12px;margin-bottom:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.surah b{font-size:17px}.surah span{color:#777;font-size:13px;display:block;margin-top:3px}.surah .ar{font-size:26px}
-.juz-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 14px 20px;max-width:700px;margin:0 auto}
-.juz-grid button{padding:14px;border:0;border-radius:10px;background:white;box-shadow:0 2px 8px rgba(0,0,0,.06);font-weight:bold;cursor:pointer}
-#ayahView{display:none;padding:14px;max-width:700px;margin:0 auto}
-.controls{background:white;border-radius:12px;padding:14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-.controls button{background:#1a2530;color:white;border:0;padding:10px 14px;border-radius:20px;cursor:pointer;font-size:14px}
-.controls button.green{background:#25D366}
-.legend{background:white;border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px;line-height:2}
-.ayah{background:white;border-radius:12px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative}
-.ayah .ar-text{line-height:2.2;text-align:right;direction:rtl;font-family:serif}
-.ayah .translit{font-size:15px;color:#1a7a4a;margin-top:12px;line-height:1.8;font-style:italic}
-.ayah .ta{font-size:15px;line-height:1.8;color:#444;margin-top:8px;border-top:1px solid #eee;padding-top:10px}
-.ayah .meta{font-size:12px;color:#888;margin-top:8px}
-.ayah .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.ayah .btns button{padding:8px 14px;border:0;border-radius:20px;cursor:pointer;font-size:13px}
-.bookmark{position:absolute;top:12px;left:12px;font-size:20px;cursor:pointer}
-.bookmarked{color:#f1c40f}
-/* Tajweed Colors */
-.t-ghunna{color:#e67e22;font-weight:bold}
-.t-qalqalah{color:#2980b9;font-weight:bold}
-.t-ikhfa{color:#27ae60;font-weight:bold}
-.t-idgham{color:#8e44ad;font-weight:bold}
-.t-madd{color:#c0392b;font-weight:bold}
-audio{width:100%;margin-top:10px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a}
+a{color:inherit;text-decoration:none}
+/* Quran.com Header */
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ececec;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo span{width:32px;height:32px;background:#2ca4ab;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:18px}
+.header-right{display:flex;gap:10px;align-items:center}
+.icon-btn{width:38px;height:38px;border:1px solid #ececec;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+.search-box{max-width:720px;margin:16px auto;padding:0 16px}
+.search-box input{width:100%;padding:14px 16px;border:1px solid #ececec;border-radius:10px;font-size:15px;outline:none;background:#f8f8f8}
+.search-box input:focus{border-color:#2ca4ab;background:#fff}
+/* Quran.com Home - Surah List */
+.container{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.surah-row{display:flex;align-items:center;gap:14px;padding:16px 10px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.surah-row:hover{background:#f8f8f8}
+.num-box{width:40px;height:40px;flex-shrink:0;background:#f4f4f4;transform:rotate(45deg);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.num-box span{transform:rotate(-45deg);font-size:13px;font-weight:600}
+.surah-info{flex:1}
+.surah-info b{font-size:16px;font-weight:600}
+.surah-info span{font-size:13px;color:#666;display:block;margin-top:2px}
+.surah-ar{font-family:'KFGQPC Uthman Taha Naskh','Amiri Quran',serif;font-size:28px;line-height:1.6}
+.surah-meta{font-size:13px;color:#666;text-align:right}
+/* Quran.com Reader */
+.reader{display:none;max-width:760px;margin:0 auto;padding:0 16px 60px}
+.reader-top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ececec;margin-bottom:20px}
+.reader-top button{border:1px solid #ececec;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.reader-title{text-align:center;margin:24px 0}
+.reader-title h1{font-size:28px;font-weight:700}
+.reader-title p{color:#666;font-size:14px;margin-top:6px}
+.bismillah{font-family:'KFGQPC Uthman Taha Naskh','Amiri Quran',serif;font-size:36px;text-align:center;direction:rtl;line-height:2;margin:30px 0}
+.ayah{padding:24px 0;border-bottom:1px solid #f0f0f0}
+.ayah-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ayah-num{font-size:13px;color:#666;background:#f4f4f4;padding:6px 12px;border-radius:20px}
+.ayah-actions{display:flex;gap:8px}
+.ayah-actions button{width:36px;height:36px;border:1px solid #ececec;background:#fff;border-radius:50%;cursor:pointer;font-size:15px}
+.ayah-ar{font-family:'KFGQPC Uthman Taha Naskh','Amiri Quran',serif;font-size:38px;line-height:2.2;text-align:right;direction:rtl;word-spacing:4px}
+.ayah-end{font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:30px;color:#2ca4ab;margin-right:8px}
+.ayah-translit{font-size:15px;line-height:1.9;color:#333;margin-top:18px}
+.ayah-trans{font-size:15px;line-height:1.9;color:#666;margin-top:10px}
+/* Quran.com Player Bar */
+.player{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ececec;padding:12px 16px;display:none;align-items:center;gap:12px;z-index:60}
+.player.show{display:flex}
+.player button{width:44px;height:44px;border-radius:50%;border:0;background:#2ca4ab;color:#fff;font-size:18px;cursor:pointer}
+.player-info{flex:1}.player-info b{font-size:14px}.player-info span{font-size:12px;color:#666;display:block}
+.player input[type=range]{flex:1}
 </style>
 </head>
 <body>
-<div class="top"><h2>📖 Tajweed Quran</h2><p>Madharasathul Ikhlaas - Full Features</p><button class="home-btn" onclick="location.href='index.html'">🏠 Home</button></div>
 
-<div id="surahView">
-<div class="tabs"><button id="tabSurah" class="on" onclick="showTab('surah')">Surah</button><button id="tabJuz" onclick="showTab('juz')">Juz 1-30</button><button onclick="showTab('bookmark')">⭐ Bookmark</button></div>
-<div class="search"><input id="sInput" placeholder="Search Surah - Fatiha, Yaseen, 1..." oninput="filterSurah(this.value)"></div>
-<div class="list" id="surahList"><p style="text-align:center;padding:20px">Loading...</p></div>
-<div class="juz-grid" id="juzList" style="display:none"></div>
-<div class="list" id="bookmarkList" style="display:none"></div>
+<div class="header">
+<div class="logo" onclick="showHome()"><span>۞</span> Madharasathul Ikhlaas</div>
+<div class="header-right">
+<button class="icon-btn" onclick="location.href='index.html'">🏠</button>
+<button class="icon-btn" onclick="toggleSettings()">⚙️</button>
+</div>
 </div>
 
-<div id="ayahView">
-<button class="home-btn" style="background:#1a2530;color:white;margin-bottom:14px" onclick="showSurahList()">← Back</button>
-<div class="controls">
-<button onclick="changeFont(-2)">A- Font</button><button onclick="changeFont(2)">A+ Font</button>
-<button class="green" onclick="playAll()">▶ Full Surah Audio</button>
-<button onclick="toggleTranslit()">Translit On/Off</button>
-<button onclick="toggleTamil()">Tamil On/Off</button>
+<!-- HOME - Quran.com maathiri -->
+<div id="homeView">
+<div class="search-box"><input id="searchInput" placeholder="Search Surah - Al-Fatiha, Yaseen..." oninput="filterSurah(this.value)"></div>
+<div class="container" id="surahList"><p style="text-align:center;padding:30px;color:#666">Loading...</p></div>
 </div>
-<div class="legend"><b>Tajweed Colors:</b><br>
-<span class="t-ghunna">■ Ghunnah</span> - நூன் / மீம் மீது ஷத்தா &nbsp;
-<span class="t-qalqalah">■ Qalqalah</span> - ق ط ب ج د &nbsp;<br>
-<span class="t-ikhfa">■ Ikhfa</span> - நூன் சுகூன் மறைத்தல் &nbsp;
-<span class="t-idgham">■ Idgham</span> - சேர்த்து ஓதுதல் &nbsp;
-<span class="t-madd">■ Madd</span> - நீட்டி ஓதுதல்
+
+<!-- READER - Quran.com maathiri -->
+<div id="readerView" class="reader">
+<div class="reader-top">
+<button onclick="showHome()">← Surahs</button>
+<span id="readerSurahName" style="font-weight:600"></span>
+<button onclick="toggleSettings()">Settings ⚙️</button>
 </div>
-<h2 id="surahTitle" style="text-align:center;margin-bottom:14px"></h2>
-<p id="bismillah" style="text-align:center;font-size:28px;direction:rtl;margin-bottom:14px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<div class="reader-title"><h1 id="surahTitleEn"></h1><p id="surahTitleMeta"></p></div>
+<div id="bismillah" class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="ayahList"></div>
+<div style="text-align:center;padding:30px"><button onclick="nextSurah()" style="padding:12px 24px;border-radius:20px;border:0;background:#2ca4ab;color:#fff;cursor:pointer">Next Surah →</button></div>
+</div>
+
+<!-- PLAYER - Quran.com maathiri -->
+<div id="player" class="player">
+<button onclick="togglePlay()">▶</button>
+<div class="player-info"><b id="playerTitle">Select Ayah</b><span id="playerSub">Mishary Rashid Alafasy</span></div>
+<input type="range" id="seek" value="0" min="0" max="100">
+<audio id="mainAudio" ontimeupdate="updateSeek()" onended="playNext()"></audio>
 </div>
 
 <script>
-let allSurahs=[], fontSize=30, showTranslit=true, showTamil=true, bookmarks=JSON.parse(localStorage.getItem('tajweed_bm')||'[]'), currentAyahs=[];
-function showTab(t){
-  document.getElementById('tabSurah').classList.toggle('on',t=='surah');
-  document.getElementById('tabJuz').classList.toggle('on',t=='juz');
-  document.getElementById('surahList').style.display=t=='surah'?'block':'none';
-  document.getElementById('juzList').style.display=t=='juz'?'grid':'none';
-  document.getElementById('bookmarkList').style.display=t=='bookmark'?'block':'none';
-  if(t=='juz') renderJuz();
-  if(t=='bookmark') renderBookmark();
-}
-function renderJuz(){
-  document.getElementById('juzList').innerHTML=Array.from({length:30},(_,i)=>`<button onclick="openJuz(${i+1})">Juz ${i+1}</button>`).join('');
-}
-function renderBookmark(){
-  if(bookmarks.length==0){document.getElementById('bookmarkList').innerHTML="<p style='text-align:center;padding:20px'>Bookmark onnum illa. Ayah la ⭐ click pannunga.</p>";return;}
-  document.getElementById('bookmarkList').innerHTML=bookmarks.map(b=>`<div class="surah" onclick="openSurah(${b.surah},'${b.name}')"><div><b>${b.name} - Ayah ${b.ayah}</b><span>Bookmark - Click panna antha Surah open aagum</span></div><div>⭐</div></div>`).join('');
-}
+let allSurahs=[], currentSurah=1, currentSurahName="", currentAyahs=[], currentIndex=0, isPlaying=false;
 async function loadSurahs(){
   try{let r=await fetch("https://api.alquran.cloud/v1/meta");let j=await r.json();allSurahs=j.data.surahs.references;renderSurahs(allSurahs);}
-  catch(e){document.getElementById("surahList").innerHTML="Net illa.";}
+  catch(e){document.getElementById("surahList").innerHTML="Check Internet";}
 }
-function renderSurahs(list){document.getElementById("surahList").innerHTML=list.map(s=>`<div class="surah" onclick="openSurah(${s.number},'${s.englishName}')"><div><b>${s.number}. ${s.englishName}</b><span>${s.englishNameTranslation} - ${s.numberOfAyahs} Ayah - Juz ${s.number<=2?1:''}</span></div><div class="ar">${s.name}</div></div>`).join("");}
+function renderSurahs(list){
+  document.getElementById("surahList").innerHTML=list.map(s=>`
+  <div class="surah-row" onclick="openSurah(${s.number},'${s.englishName}')">
+    <div class="num-box"><span>${s.number}</span></div>
+    <div class="surah-info"><b>${s.englishName}</b><span>${s.englishNameTranslation} • ${s.numberOfAyahs} Ayahs</span></div>
+    <div><div class="surah-ar">${s.name}</div><div class="surah-meta">${s.revelationType}</div></div>
+  </div>`).join("");
+}
 function filterSurah(q){q=q.toLowerCase();renderSurahs(allSurahs.filter(s=>s.englishName.toLowerCase().includes(q)||s.number.toString()==q));}
-function colorTajweed(text){
-  // Simple Tajweed highlighting - Qalqalah letters, Ghunnah, Madd
-  return text
-  .replace(/([نّمّ])/g,'<span class="t-ghunna">$1</span>')
-  .replace(/([قطبجد])/g,'<span class="t-qalqalah">$1</span>')
-  .replace(/([آٰـَـٰ])/g,'<span class="t-madd">$1</span>');
-}
-function changeFont(d){fontSize+=d;document.querySelectorAll('.ar-text').forEach(e=>e.style.fontSize=fontSize+'px');}
-function toggleTranslit(){showTranslit=!showTranslit;document.querySelectorAll('.translit').forEach(e=>e.style.display=showTranslit?'block':'none');}
-function toggleTamil(){showTamil=!showTamil;document.querySelectorAll('.ta').forEach(e=>e.style.display=showTamil?'block':'none');}
+function showHome(){document.getElementById("homeView").style.display="block";document.getElementById("readerView").style.display="none";document.getElementById("player").classList.remove("show");window.scrollTo(0,0);}
 async function openSurah(num,name){
-  document.getElementById("surahView").style.display="none";document.getElementById("ayahView").style.display="block";
-  document.getElementById("surahTitle").innerText=num+". "+name;
+  currentSurah=num;currentSurahName=name;
+  document.getElementById("homeView").style.display="none";document.getElementById("readerView").style.display="block";
+  document.getElementById("readerSurahName").innerText=num+". "+name;
+  document.getElementById("surahTitleEn").innerText=name;
+  let info=allSurahs.find(s=>s.number==num);
+  document.getElementById("surahTitleMeta").innerText=info?info.englishNameTranslation+" • "+info.numberOfAyahs+" Ayahs • "+info.revelationType:"";
   document.getElementById("bismillah").style.display=(num==1||num==9)?'none':'block';
-  document.getElementById("ayahList").innerHTML="<p style='text-align:center;padding:20px'>Loading...</p>";window.scrollTo(0,0);
+  document.getElementById("ayahList").innerHTML="<p style='text-align:center;padding:30px'>Loading...</p>";window.scrollTo(0,0);
   try{
     let [ar,ta,tr]=await Promise.all([
       fetch(`https://api.alquran.cloud/v1/surah/${num}`).then(r=>r.json()),
@@ -124,56 +128,36 @@ async function openSurah(num,name){
     document.getElementById("ayahList").innerHTML=ar.data.ayahs.map((a,i)=>{
       let tamil=taAyahs[i]?taAyahs[i].text:"";
       let translit=trAyahs[i]?trAyahs[i].text:"";
-      let key=num+"_"+a.numberInSurah;
-      let isBm=bookmarks.some(b=>b.key==key);
-      let audioUrl=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3`;
-      return `<div class="ayah" id="ayah-${key}">
-        <span class="bookmark ${isBm?'bookmarked':''}" onclick="toggleBm('${key}',${num},'${name}',${a.numberInSurah},this)">⭐</span>
-        <div class="ar-text" style="font-size:${fontSize}px">${colorTajweed(a.text)} <span style="color:#888;font-size:22px">﴿${a.numberInSurah}﴾</span></div>
-        <div class="translit">${translit}</div>
-        <div class="ta">${tamil}</div>
-        <div class="meta">Surah ${name} - Ayah ${a.numberInSurah} - Juz ${a.juz} - Page ${a.page}</div>
-        <div class="btns">
-          <button style="background:#25D366;color:white" onclick="playOne(this)">▶ Audio</button>
-          <button onclick="copyAyah('${key}')">📋 Copy</button>
-          <button onclick="shareAyah(${num},${a.numberInSurah})">↗ Share</button>
-        </div>
-        <audio controls preload="none" src="${audioUrl}" style="display:none"></audio>
+      return `<div class="ayah" id="ayah-${i}">
+        <div class="ayah-top"><span class="ayah-num">${num}:${a.numberInSurah}</span><div class="ayah-actions"><button onclick="playAyah(${i})">▶</button><button onclick="copyAyah(${i})">📋</button></div></div>
+        <div class="ayah-ar">${a.text} <span class="ayah-end">﴿${a.numberInSurah}﴾</span></div>
+        <div class="ayah-translit">${translit}</div>
+        <div class="ayah-trans">${tamil}</div>
       </div>`;
     }).join("");
-  }catch(e){document.getElementById("ayahList").innerHTML="Net illa.";}
+  }catch(e){document.getElementById("ayahList").innerHTML="Check Internet";}
 }
-async function openJuz(juz){
-  document.getElementById("surahView").style.display="none";document.getElementById("ayahView").style.display="block";
-  document.getElementById("surahTitle").innerText="Juz "+juz;
-  document.getElementById("ayahList").innerHTML="<p style='text-align:center;padding:20px'>Loading Juz...</p>";window.scrollTo(0,0);
-  try{
-    let r=await fetch(`https://api.alquran.cloud/v1/juz/${juz}`);let j=await r.json();
-    let ayahs=j.data.ayahs;currentAyahs=ayahs;
-    let ta=await fetch(`https://api.alquran.cloud/v1/juz/${juz}/ta.tamil`).then(r=>r.json()).catch(()=>null);
-    let taAyahs=ta&&ta.data?ta.data.ayahs:[];
-    document.getElementById("ayahList").innerHTML=ayahs.map((a,i)=>{
-      let tamil=taAyahs[i]?taAyahs[i].text:"";
-      let audioUrl=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3`;
-      return `<div class="ayah"><div class="ar-text" style="font-size:${fontSize}px">${colorTajweed(a.text)} <span style="color:#888;font-size:22px">﴿${a.numberInSurah}﴾</span></div><div class="ta">${tamil}</div><div class="meta">Surah ${a.surah.englishName} - Ayah ${a.numberInSurah}</div><div class="btns"><button style="background:#25D366;color:white" onclick="playOne(this)">▶ Audio</button></div><audio controls preload="none" src="${audioUrl}" style="display:none"></audio></div>`;
-    }).join("");
-  }catch(e){document.getElementById("ayahList").innerHTML="Net illa.";}
+function playAyah(i){
+  currentIndex=i;
+  let a=currentAyahs[i];
+  let audio=document.getElementById("mainAudio");
+  audio.src=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3`;
+  audio.play();isPlaying=true;
+  document.getElementById("player").classList.add("show");
+  document.getElementById("playerTitle").innerText=currentSurahName+" - Ayah "+a.numberInSurah;
+  document.querySelector("#player button").innerText="⏸";
+  document.getElementById("ayah-"+i).scrollIntoView({behavior:"smooth",block:"center"});
 }
-function playOne(btn){let audio=btn.parentElement.parentElement.querySelector('audio');if(audio.style.display=="none"){audio.style.display="block";audio.play();btn.innerText="⏸ Pause";}else{audio.pause();audio.style.display="none";btn.innerText="▶ Audio";}}
-function playAll(){
-  let audios=document.querySelectorAll('#ayahList audio');if(audios.length==0)return;
-  let idx=0;function next(){if(idx>=audios.length)return;audios[idx].style.display="block";audios[idx].play();audios[idx].onended=()=>{idx++;next();};}next();
-  alert("Full Surah Audio Play aaguthu - Oru Ayah mudinja aduthu thana varum");
+function togglePlay(){
+  let audio=document.getElementById("mainAudio");
+  if(audio.paused){audio.play();isPlaying=true;document.querySelector("#player button").innerText="⏸";}
+  else{audio.pause();isPlaying=false;document.querySelector("#player button").innerText="▶";}
 }
-function toggleBm(key,surah,name,ayah,el){
-  let idx=bookmarks.findIndex(b=>b.key==key);
-  if(idx>=0){bookmarks.splice(idx,1);el.classList.remove('bookmarked');}
-  else{bookmarks.push({key,surah,name,ayah});el.classList.add('bookmarked');}
-  localStorage.setItem('tajweed_bm',JSON.stringify(bookmarks));
-}
-function copyAyah(key){let el=document.getElementById('ayah-'+key);let txt=el.querySelector('.ar-text').innerText+" - "+el.querySelector('.ta').innerText;navigator.clipboard.writeText(txt);alert("Copy aayiduchu!");}
-function shareAyah(surah,ayah){let txt=`Quran Surah ${surah} Ayah ${ayah} - Madharasathul Ikhlaas`;if(navigator.share){navigator.share({text:txt});}else{navigator.clipboard.writeText(txt);alert("Copy aayiduchu!");}}
-function showSurahList(){document.getElementById("ayahView").style.display="none";document.getElementById("surahView").style.display="block";window.scrollTo(0,0);}
+function playNext(){if(currentIndex+1<currentAyahs.length) playAyah(currentIndex+1);}
+function updateSeek(){let a=document.getElementById("mainAudio");if(a.duration) document.getElementById("seek").value=(a.currentTime/a.duration)*100;}
+function copyAyah(i){let el=document.getElementById("ayah-"+i);navigator.clipboard.writeText(el.querySelector(".ayah-ar").innerText+" - "+el.querySelector(".ayah-trans").innerText);alert("Copied");}
+function nextSurah(){if(currentSurah<114) openSurah(currentSurah+1, allSurahs.find(s=>s.number==currentSurah+1).englishName);}
+function toggleSettings(){alert("Quran.com maathiri Settings:\n\n• Font Size - Browser Zoom use pannunga\n• Translation - Tamil\n• Transliteration - English\n• Reciter - Mishary Alafasy");}
 loadSurahs();
 </script>
 </body>
