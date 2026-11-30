@@ -2,129 +2,86 @@
 <html lang="ta">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MY TAMIL MUSIC - Full Songs - Own Website</title>
+<title>MY TAMIL MUSIC - Full 3 Min Songs</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a3d2b;font-family:system-ui,sans-serif;padding:12px 12px 20px;color:#fff}
+*{box-sizing:border-box}body{margin:0;background:#0a3d2b;font-family:system-ui,sans-serif;padding:12px;color:#fff}
 .phone{max-width:420px;margin:auto;background:#0a4a2e;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.top{padding:24px 20px 12px;text-align:center}.top h1{font-size:32px;margin:0;color:#e8c87a;line-height:1.1}.top p{color:#e8c87a;font-size:13px}
-.search{margin:14px 16px;background:#fff;border-radius:999px;padding:4px 6px;display:flex}.search input{flex:1;border:0;outline:0;padding:10px 12px;font:inherit;border-radius:999px}.search button{border:0;background:#d4af5a;border-radius:999px;padding:10px 16px;font-weight:800}
-.card{background:#fdfbf5;border-radius:26px 26px 0 0;padding:18px 16px;color:#0a4a2e;min-height:650px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.cats button{border:1.5px solid #d4af5a;background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer;font-weight:700}.cats button.active{background:#0a4a2e;color:#e8c87a}
-.song{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}.song img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#ddd}.song b{font-size:14px;color:#0a4a2e}.song small{color:#666;font-size:12px}.song .play{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#d4af5a;border:0;font-size:16px;cursor:pointer}
-.player{position:sticky;bottom:0;background:#0a4a2e;color:#e8c87a;border-radius:18px;padding:14px;margin-top:14px}.player h3{margin:0;font-size:16px}.player p{margin:4px 0;color:#fff;font-size:12px}.controls{display:flex;justify-content:center;gap:14px;margin:10px 0}.controls button{width:48px;height:48px;border-radius:50%;border:0;background:#d4af5a;font-size:20px;cursor:pointer}.controls button.big{width:62px;height:62px;font-size:26px}
-input[type=range]{width:100%;accent-color:#d4af5a}
-.nav{display:flex;background:#fff;border-top:1px solid #eee;padding:12px 6px}.nav button{flex:1;border:0;background:none;font-size:12px;color:#777;cursor:pointer}.nav button.active{color:#0a4a2e;font-weight:800}.nav button span{font-size:24px;display:block}
+.top{padding:22px 20px 10px;text-align:center}.top h1{font-size:32px;margin:0;color:#e8c87a}.top p{color:#e8c87a;font-size:13px}
+.search{margin:12px 16px;background:#fff;border-radius:999px;padding:4px 6px;display:flex}.search input{flex:1;border:0;outline:0;padding:10px 12px;border-radius:999px}.search button{border:0;background:#d4af5a;border-radius:999px;padding:10px 16px;font-weight:800}
+.card{background:#fdfbf5;border-radius:26px 26px 0 0;padding:16px;color:#0a4a2e;min-height:600px}
+.cats{display:flex;gap:8px;overflow-x:auto}.cats button{border:1.5px solid #d4af5a;background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;font-weight:700;cursor:pointer}.cats button.active{background:#0a4a2e;color:#e8c87a}
+.song{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}.song img{width:56px;height:56px;border-radius:12px;object-fit:cover}.song b{font-size:14px}.song small{color:#666;font-size:12px}.song .play{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#d4af5a;border:0;font-size:16px}
+.player{position:sticky;bottom:0;background:#0a4a2e;color:#e8c87a;border-radius:18px;padding:12px;margin-top:12px}
+.nav{display:flex;background:#fff;border-top:1px solid #eee;padding:12px 6px}.nav button{flex:1;border:0;background:none;font-size:12px;color:#777}.nav button.active{color:#0a4a2e;font-weight:800}.nav button span{font-size:24px;display:block}
 .page{display:none}.page.active{display:block}
 .panel{background:#fff;border:1.5px solid #d4af5a;border-radius:16px;padding:14px;margin:12px 0}
-.btn{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}.btn-green{background:#0a4a2e;color:#fff}.btn-gold{background:#d4af5a;color:#0a4a2e}
+.btn{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800}.btn-green{background:#0a4a2e;color:#fff}
 </style>
 </head>
 <body>
 <div class="phone">
-<div class="top"><h1>🎵 MY TAMIL MUSIC</h1><p>Full Songs • Own Website • No Ads</p></div>
+<div class="top"><h1>🎵 TAMIL MUSIC</h1><p>Full Songs • 3 Min / 4 Min • No Bakthi</p></div>
 <div class="search"><input id="searchInput" placeholder="🔎 Paadal thedunga..." oninput="renderSongs()"><button onclick="renderSongs()">Search</button></div>
 <div class="card">
 <section class="page active" id="home">
 <h2 style="margin:4px 0">Vanakkam! 🙏 Full Song Kekkalam</h2>
-<p style="font-size:12px;color:#555">Neenga Upload pannina Paadal - <b>Full Song - 3 Min / 4 Min Full-a Play aagum</b> - 30 Sec illa</p>
+<p style="font-size:12px;color:#555">YouTube la irundhu Full Song - 30 Sec illa - <b>3 Min Full-a Play aagum</b> - Bakthi Paadal illa</p>
 <div class="cats">
 <button class="active" data-cat="All" onclick="setCat('All')">All</button>
-<button data-cat="Melody" onclick="setCat('Melody')">💖 Melody</button>
 <button data-cat="Kuthu" onclick="setCat('Kuthu')">💃 Kuthu</button>
-<button data-cat="Devotional" onclick="setCat('Devotional')">🙏 Devotional</button>
-<button data-cat="Old" onclick="setCat('Old')">📻 Old</button>
-<button data-cat="Kids" onclick="setCat('Kids')">👶 Kids</button>
+<button data-cat="Melody" onclick="setCat('Melody')">💖 Melody</button>
+<button data-cat="Love" onclick="setCat('Love')">❤️ Love</button>
+<button data-cat="Mass" onclick="setCat('Mass')">🔥 Mass</button>
 </div>
 
-<!-- UPLOAD - FULL SONG -->
-<div class="panel" style="background:#fffbe6">
-<h3>⬆️ FULL SONG UPLOAD - Idhu thaan Mukkiyam</h3>
-<p style="font-size:12px;color:#555">1. Phone la irukura MP3-a select pannunga<br>2. Paadal Name + Paadagar podunga<br>3. Upload - App la Save aagidum - Thadava thadava kekkalam - Full Song!</p>
-<label style="font-size:12px;font-weight:700">🎵 MP3 File Select Pannunga *</label>
-<input id="upFile" type="file" accept="audio/*,.mp3,.m4a,.wav">
-<label style="font-size:12px;font-weight:700">Paadal Name *</label><input id="upTitle" placeholder="Ex: Enna Solla Pogirai">
-<label style="font-size:12px;font-weight:700">Paadagar</label><input id="upSinger" placeholder="Ex: Shreya Ghoshal">
-<label style="font-size:12px;font-weight:700">Category</label><select id="upCat"><option>Melody</option><option>Kuthu</option><option>Devotional</option><option>Old</option><option>Kids</option></select>
-<label style="font-size:12px;font-weight:700">📸 Photo (Optional)</label><input id="upPhoto" type="file" accept="image/*">
-<button class="btn btn-green" onclick="uploadSong()">⬆️ FULL SONG UPLOAD + SAVE</button>
-<p id="upStatus" style="font-weight:700;color:#0a4a2e"></p>
-<p style="font-size:11px;color:#888">⚠️ Unga Sontha Paadal / Copyright illatha Paadal mattum Upload pannunga. YouTube la irundhu download panna Paadal-a Website la potta Copyright problem varum.</p>
+<!-- YOUTUBE PLAYER - FULL SONG -->
+<div class="player">
+<h3 id="nowTitle" style="margin:0">🎵 Paadal Select Pannunga</h3>
+<p id="nowSinger" style="margin:4px 0;font-size:12px;color:#fff">Click pannina - Full 3 Min Song Play aagum</p>
+<div id="ytPlayer" style="border-radius:14px;overflow:hidden;background:#000">
+<iframe id="ytFrame" width="100%" height="220" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="prevSong()" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4af5a;font-weight:800">⏮️ Prev</button><button onclick="nextSong()" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4af5a;font-weight:800">Next ⏭️</button></div>
 </div>
 
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:10px 0">🎧 My Songs - <span id="songCount">0</span> Full Songs</h3><button onclick="clearAll()" style="background:#ef4444;color:#fff;border:0;border-radius:8px;padding:6px 10px">Clear</button></div>
-<div id="songList"><p style="color:#666">Innum Songs illa. Mela Upload pannunga - Full Song varum.</p></div>
+<div id="songList" style="margin-top:10px"></div>
 
-<!-- SPOTIFY EMBED - FULL SONG VIA SPOTIFY -->
 <div class="panel">
-<h3>🟢 Spotify Full Song - Login Panna Full Song</h3>
-<p style="font-size:12px;color:#555">Spotify la irukura Full Song-a ingaye kekkalam - Spotify Login venum. Keela irukura Playlist-a Play pannunga.</p>
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6?utm_source=generator" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<p style="font-size:11px;color:#888">Spotify Playlist - Tamil Hits - Login pannina Full Song kekkalam. Vera Playlist venumna Spotify la Share -> Embed nu eduthu inga maathalam.</p>
+<h3>➕ Vera Paadal Add Pannunga - Full Song</h3>
+<p style="font-size:12px;color:#555">YouTube la Paadal-a Open panni - Link la irukura ID-a Copy pannunga<br>Ex: youtube.com/watch?v=<b>vxzfsBDx590</b> - Adhula <b>vxzfsBDx590</b> thaan ID</p>
+<input id="newTitle" placeholder="Paadal Name - Ex: Arabic Kuthu">
+<input id="newSinger" placeholder="Paadagar / Movie - Ex: Beast - Vijay">
+<input id="newYtId" placeholder="YouTube ID - Ex: vxzfsBDx590">
+<select id="newCat"><option>Kuthu</option><option>Melody</option><option>Love</option><option>Mass</option></select>
+<button class="btn btn-green" onclick="addSong()">➕ Add Full Song</button>
+<p id="addStatus"></p>
 </div>
 </section>
 <section class="page" id="fav"><h2>❤️ Favourites</h2><div id="favList"></div></section>
-<section class="page" id="playlist"><h2>📋 Playlist</h2><p style="font-size:13px;color:#555">Heart potta Songs ellam Favourites la varum. Upload pannina Songs ellam inga thaan irukum.</p><div id="playlistList"></div></section>
-
-<div class="player">
-<h3 id="nowTitle">🎵 Paadal Select Pannunga</h3>
-<p id="nowSinger">Full Song - Upload pannina Paadal Full-a Play aagum</p>
-<input type="range" id="seek" value="0" min="0" max="100" oninput="seekAudio(this.value)">
-<div style="display:flex;justify-content:space-between;font-size:11px"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
-<div class="controls"><button onclick="prevSong()">⏮️</button><button class="big" id="playBtn" onclick="togglePlay()">▶️</button><button onclick="nextSong()">⏭️</button><button onclick="toggleFav()" id="favBtn">🤍</button></div>
-<div style="display:flex;gap:8px;align-items:center;font-size:12px">🔈 <input type="range" min="0" max="100" value="80" oninput="setVol(this.value)"> <button onclick="toggleLoop()" id="loopBtn" style="background:#d4af5a;border:0;border-radius:8px;padding:6px 10px">🔁 Off</button> <button onclick="downloadCurrent()" style="background:#fff;border:1px solid #d4af5a;border-radius:8px;padding:6px 10px">⬇ Download</button></div>
-<audio id="audio" preload="metadata"></audio>
 </div>
-</div>
-<div class="nav"><button class="active" data-page="home" onclick="go('home')"><span>🏠</span>Home</button><button data-page="fav" onclick="go('fav')"><span>❤️</span>Favourites</button><button data-page="playlist" onclick="go('playlist')"><span>📋</span>Playlist</button><button onclick="document.getElementById('upFile').click()"><span>⬆️</span>Upload</button></div>
+<div class="nav"><button class="active" onclick="go('home')">🏠<br>Home</button><button onclick="go('fav')">❤️<br>Favourites</button><button onclick="document.getElementById('newYtId').focus();go('home')">➕<br>Add Song</button></div>
 </div>
 <script>
-let songs=[];let _cat='All';let _current=0;let _favs=JSON.parse(localStorage.getItem('my_tamil_favs')||'[]');let _loop=false;let _db=null;
-const audio=document.getElementById('audio');
-// IndexedDB - Full Songs-a Phone la Save Pannurathukku
-let req=indexedDB.open('MyTamilMusicDB',1);
-req.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains('songs'))db.createObjectStore('songs',{keyPath:'id',autoIncrement:true})};
-req.onsuccess=e=>{_db=e.target.result;loadFromDB()};
-req.onerror=()=>{loadFromLS()};
-function loadFromLS(){try{songs=JSON.parse(localStorage.getItem('my_tamil_songs_ls')||'[]')}catch(e){songs=[]}renderSongs()}
-function loadFromDB(){let tx=_db.transaction('songs','readonly');let st=tx.objectStore('songs');let getAll=st.getAll();getAll.onsuccess=()=>{songs=getAll.result.map(s=>({...s,url:URL.createObjectURL(s.blob),photoUrl:s.photoBlob?URL.createObjectURL(s.photoBlob):''}));renderSongs()}}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='fav')renderFavs();if(id==='playlist')renderPlaylists();window.scrollTo(0,0)}
+let songs=[
+{title:"Vaathi Coming",singer:"Master • Vijay • Anirudh • 3:50 Min",cat:"Kuthu",yt:"vxzfsBDx590"},
+{title:"Aalaporan Tamizhan",singer:"Mersal • Vijay • A.R.Rahman • 5:48 Min",cat:"Mass",yt:"tdGuw4Ynyx0"},
+{title:"Enna Solla Pogirai",singer:"Kandukondain • Shankar Mahadevan • 6:00 Min",cat:"Melody",yt:"5_eAAZ9CgHA"},
+{title:"Arabic Kuthu",singer:"Beast • Vijay • Anirudh • 4:38 Min",cat:"Kuthu",yt:"_8G1CjQJ1v0"},
+{title:"Naa Ready",singer:"Leo • Vijay • Anirudh • 4:08 Min",cat:"Mass",yt:"8MB8Oz8v8YQ"},
+{title:"Munbe Vaa",singer:"Sillunu Oru Kaadhal • Shreya • 5:20 Min",cat:"Love",yt:"0Q2ZxXxK3gE"},
+{title:"Aaluma Doluma",singer:"Vedalam • Ajith • Anirudh • 4:20 Min",cat:"Kuthu",yt:"x3sU1a6KZ5Q"},
+{title:"Kutti Story",singer:"Master • Vijay • Anirudh • 4:30 Min",cat:"Kuthu",yt:"vXZfsBDx590"},
+];
+let _cat='All';let _current=0;let _favs=JSON.parse(localStorage.getItem('tamil_yt_favs')||'[]');
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='fav')renderFavs()}
 function setCat(c){_cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.toggle('active',x.dataset.cat===c));renderSongs()}
-function renderSongs(){let q=(document.getElementById('searchInput').value||'').toLowerCase();let f=songs.filter(s=>{let ok=_cat==='All'||s.cat===_cat;let ok2=(s.title+' '+s.singer).toLowerCase().includes(q);return ok&&ok2});document.getElementById('songCount').textContent=songs.length;let box=document.getElementById('songList');if(!songs.length){box.innerHTML='<p style="color:#666">Innum Songs illa. Mela Upload pannunga - Full Song varum.<br><br><b>Demo ku:</b> Phone la irukura MP3-a select pannunga - Ex: WhatsApp la vantha Paadal, Voice Record, Unga Sontha Paadal</p>';return}if(!f.length){box.innerHTML='<p>No songs found.</p>';return}box.innerHTML=f.map(s=>{let idx=songs.indexOf(s);return '<div class="song" onclick="playSong('+idx+')"><img src="'+(s.photoUrl||'')+'" onerror="this.src=\'https://picsum.photos/200?'+idx+'\'"><div><b>'+s.title+'</b><br><small>'+s.singer+' • '+s.cat+' • FULL SONG ✅</small></div><button class="play" onclick="event.stopPropagation();playSong('+idx+')">▶️</button><button class="play" style="background:#fff;border:1.5px solid #d4af5a" onclick="event.stopPropagation();toggleFavBy('+idx+')">'+(_favs.includes(s.id||idx)?'❤️':'🤍')+'</button><button class="play" style="background:#ef4444;color:#fff" onclick="event.stopPropagation();deleteSong('+idx+')">🗑️</button></div>'}).join('')}
-async function uploadSong(){
-let file=document.getElementById('upFile').files[0];
-let title=document.getElementById('upTitle').value.trim();
-if(!file){alert('MP3 File Select Pannunga');return}
-if(!title){title=file.name.replace(/\.[^/.]+$/,'');}
-let singer=document.getElementById('upSinger').value.trim()||'Unknown';
-let cat=document.getElementById('upCat').value;
-let photoFile=document.getElementById('upPhoto').files[0];
-document.getElementById('upStatus').textContent='⏳ Uploading Full Song... '+title;
-let obj={title,singer,cat,blob:file,photoBlob:photoFile||null,created:Date.now()};
-if(_db){
-let tx=_db.transaction('songs','readwrite');tx.objectStore('songs').add(obj);tx.oncomplete=()=>{document.getElementById('upStatus').textContent='✅ Full Song Saved! '+title+' - Ippo Play pannalam - Full-a kekkalam.';document.getElementById('upTitle').value='';document.getElementById('upSinger').value='';document.getElementById('upFile').value='';loadFromDB();};
-}else{
-songs.push({...obj,url:URL.createObjectURL(file),photoUrl:photoFile?URL.createObjectURL(photoFile):''});renderSongs();
-}
-}
-function playSong(i){_current=i;let s=songs[i];if(!s)return;document.getElementById('nowTitle').textContent='🎵 '+s.title+' - FULL SONG';document.getElementById('nowSinger').textContent=s.singer+' • '+s.cat+' • Full Song Playing';audio.src=s.url;audio.play();document.getElementById('playBtn').textContent='⏸️';updateFavBtn()}
-function togglePlay(){if(!audio.src){if(songs.length)playSong(0);else alert('Mudhal la Song Upload pannunga');return}if(audio.paused){audio.play();document.getElementById('playBtn').textContent='⏸️'}else{audio.pause();document.getElementById('playBtn').textContent='▶️'}}
-function nextSong(){if(!songs.length)return;_current=(_current+1)%songs.length;playSong(_current)}
-function prevSong(){if(!songs.length)return;_current=(_current-1+songs.length)%songs.length;playSong(_current)}
-function toggleFav(){toggleFavBy(_current)}
-function toggleFavBy(i){let id=songs[i].id||i;if(_favs.includes(id)){_favs=_favs.filter(x=>x!==id)}else{_favs.push(id)}localStorage.setItem('my_tamil_favs',JSON.stringify(_favs));updateFavBtn();renderSongs();renderFavs()}
-function updateFavBtn(){let id=songs[_current]?(songs[_current].id||_current):-1;document.getElementById('favBtn').textContent=_favs.includes(id)?'❤️':'🤍'}
-function setVol(v){audio.volume=v/100}
-function seekAudio(v){if(!audio.duration)return;audio.currentTime=(v/100)*audio.duration}
-function toggleLoop(){_loop=!_loop;audio.loop=_loop;document.getElementById('loopBtn').textContent=_loop?'🔁 On':'🔁 Off'}
-function fmt(t){if(!t||isNaN(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0'+s:s)}
-function downloadCurrent(){if(!songs[_current])return;let a=document.createElement('a');a.href=songs[_current].url;a.download=songs[_current].title+'.mp3';a.click()}
-function deleteSong(i){if(!confirm('Delete pannava?'))return;let s=songs[i];if(_db&&s.id){let tx=_db.transaction('songs','readwrite');tx.objectStore('songs').delete(s.id);tx.oncomplete=()=>loadFromDB()}else{songs.splice(i,1);renderSongs()}}
-function clearAll(){if(!confirm('Ella Songs-um Delete pannava?'))return;if(_db){let tx=_db.transaction('songs','readwrite');tx.objectStore('songs').clear();tx.oncomplete=()=>loadFromDB()}else{songs=[];renderSongs()}}
-audio.addEventListener('timeupdate',()=>{if(audio.duration){document.getElementById('seek').value=(audio.currentTime/audio.duration)*100;document.getElementById('curTime').textContent=fmt(audio.currentTime);document.getElementById('durTime').textContent=fmt(audio.duration)}});
-audio.addEventListener('ended',()=>{if(!_loop)nextSong()});
-function renderFavs(){let box=document.getElementById('favList');if(!_favs.length){box.innerHTML='<p>No favourites yet.</p>';return}let f=songs.filter(s=>_favs.includes(s.id));if(!f.length){box.innerHTML='<p>No favourites yet.</p>';return}box.innerHTML=f.map(s=>{let idx=songs.indexOf(s);return '<div class="song" onclick="playSong('+idx+')"><img src="'+(s.photoUrl||'')+'"><div><b>'+s.title+'</b><br><small>'+s.singer+'</small></div><button class="play" onclick="event.stopPropagation();playSong('+idx+')">▶️</button></div>'}).join('')}
-function renderPlaylists(){let box=document.getElementById('playlistList');box.innerHTML='<div class="panel"><b>My Full Songs Playlist</b><br><small>'+songs.length+' Full Songs</small><br><button class="btn btn-green" style="margin-top:8px" onclick="playSong(0)">▶️ Play All Full Songs</button></div>'}
-audio.volume=0.8;
+function renderSongs(){let q=(document.getElementById('searchInput').value||'').toLowerCase();let f=songs.filter(s=>{let ok=_cat==='All'||s.cat===_cat;let ok2=(s.title+' '+s.singer).toLowerCase().includes(q);return ok&&ok2});let box=document.getElementById('songList');box.innerHTML=f.map(s=>{let idx=songs.indexOf(s);return '<div class="song" onclick="playSong('+idx+')"><img src="https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg"><div><b>'+s.title+'</b><br><small>'+s.singer+' • FULL SONG ✅</small></div><button class="play" onclick="event.stopPropagation();playSong('+idx+')">▶️</button></div>'}).join('')}
+function playSong(i){_current=i;let s=songs[i];document.getElementById('nowTitle').textContent='🎵 '+s.title+' - FULL SONG';document.getElementById('nowSinger').textContent=s.singer+' • 3 Min Full-a Play aagum';document.getElementById('ytFrame').src='https://www.youtube.com/embed/'+s.yt+'?autoplay=1&rel=0';window.scrollTo(0,0)}
+function nextSong(){_current=(_current+1)%songs.length;playSong(_current)}
+function prevSong(){_current=(_current-1+songs.length)%songs.length;playSong(_current)}
+function addSong(){let t=document.getElementById('newTitle').value.trim(),y=document.getElementById('newYtId').value.trim();if(!t||!y){alert('Paadal Name + YouTube ID podunga');return}let yt=y;if(y.includes('v='))yt=y.split('v=')[1].split('&')[0];if(y.includes('youtu.be/'))yt=y.split('youtu.be/')[1].split('?')[0];songs.push({title:t,singer:document.getElementById('newSinger').value||'Tamil',cat:document.getElementById('newCat').value,yt:yt});document.getElementById('addStatus').textContent='✅ '+t+' Added - Full Song Play aagum';renderSongs()}
+function renderFavs(){document.getElementById('favList').innerHTML='<p>Heart Feature - List la irundhu Play pannunga - Full Song varum.</p>'}
+renderSongs();
 </script>
 </body>
 </html>
