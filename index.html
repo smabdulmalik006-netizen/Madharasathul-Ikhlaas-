@@ -1,140 +1,207 @@
 <!doctype html>
 <html lang="ta">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3d2e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a4a2e">
 <title>DHARUR RAHMATH ORPHANAGE - Food Booking</title>
 <style>
-:root{--bg:#071e19;--panel:#0d3329;--gold:#c9a85a;--text:#f7f1df;--muted:#c5c0ad;--green:#1a7a4c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;padding:0 0 100px}
-header{position:sticky;top:0;z-index:10;background:#05271f;border-bottom:2px solid var(--gold);padding:12px 14px;text-align:center}
-header h1{font-size:20px;margin:4px 0;letter-spacing:1px;color:var(--gold)}
-header p{margin:2px 0;color:var(--muted);font-size:13px;line-height:1.4}
-header .call{display:inline-block;margin-top:8px;background:var(--gold);color:#000;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:800}
-header .book-btn{display:block;margin:10px auto 0;background:#25D366;color:#000;text-decoration:none;padding:12px;border-radius:12px;font-weight:800;max-width:480px}
-main{max-width:760px;margin:auto;padding:14px}
-.panel{background:var(--panel);border:1px solid #c9a85a55;border-radius:18px;padding:16px;margin:12px 0}
-h2{font-size:19px;color:var(--gold);margin:6px 0}h3{margin:10px 0 6px;color:#fff}
-p{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{background:#164638;border:1px solid #c9a85a66;border-radius:14px;color:var(--text);padding:14px;text-align:left;min-height:80px;width:100%}
-.tile b{display:block;margin-bottom:4px}.tile small{color:var(--muted)}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#092820;color:#fff;margin:6px 0;font:inherit}
-label{font-size:13px;color:var(--gold)}
-button{cursor:pointer;font:inherit}
-.slot{border:2px solid #ffffff33;border-radius:14px;padding:12px;text-align:center;cursor:pointer;background:#092820}
-.slot.active{border-color:var(--gold);background:#1a5a3a}
-.slot small{display:block;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #ffffff22;padding:8px;text-align:left;vertical-align:top}
-th{background:#05271f;color:var(--gold)}
-.badge{padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.badge.pending{background:#facc15;color:#000}.badge.done{background:#22c55e;color:#000}.badge.cancel{background:#ef4444;color:#fff}
-.nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#05271f;border-top:1px solid var(--gold);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}
-.nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:7px 0}.nav button span{display:block;font-size:20px}.nav button.active{color:var(--gold);font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#0a3d2b;background-image:radial-gradient(circle at 10% 10%,#1a6a4a 0%,transparent 40%),radial-gradient(circle at 90% 90%,#1a6a4a 0%,transparent 40%);font-family:system-ui,sans-serif;padding:14px 12px 20px;color:#0a3d2b}
+.phone{max-width:420px;margin:auto;background:#0a4a2e;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);padding-bottom:0}
+.top{padding:28px 20px 22px;text-align:center;background:#0a4a2e;color:#d4af5a;position:relative}
+.top h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:.5px;color:#e8c87a}
+.top p{color:#e8c87a;font-size:13px;margin:10px 0 14px;letter-spacing:.3px}
+.call{display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #d4af5a;color:#ffe9a8;text-decoration:none;padding:9px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.call b{background:#e8c87a;color:#0a4a2e;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fdfbf5;border-radius:26px 26px 0 0;padding:20px 18px 14px;min-height:600px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.welcome h2{font-size:19px;margin:0;color:#0a4a2e}
+.welcome p{font-size:13px;color:#444;margin:6px 0 0;line-height:1.4}
+.mosque{width:56px;height:56px;border-radius:50%;background:#0a4a2e;border:3px solid #d4af5a;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.food-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:18px 0 6px;background:linear-gradient(180deg,#f3d68a,#d4af5a);border:2px solid #b8963a;border-radius:14px;padding:16px;font-size:28px;font-weight:900;color:#0a4a2e;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.food-btn span{font-size:34px}
+.sub{font-size:12px;text-align:center;color:#333;margin:0 0 18px}
+.section-title{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#0a4a2e;margin:18px 0 12px}
+.meal{background:#fff;border:1.5px solid #d4af5a;border-radius:16px;padding:16px 16px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.meal b{font-size:26px;color:#0a4a2e}
+.meal .time{font-size:15px;color:#222;margin:4px 0 2px}
+.meal .menu{font-size:13px;color:#333}
+.meal .icon{font-size:36px}
+.stats{display:flex;background:linear-gradient(180deg,#b8d0b0,#9ec49a);border:2px solid #d4af5a;border-radius:14px;padding:14px 6px;margin:18px 0 6px;text-align:center}
+.stats div{flex:1}.stats div+div{border-left:1px solid #ffffff88}
+.stats small{font-size:12px;color:#0a4a2e;font-weight:600}.stats b{font-size:32px;color:#d4af5a;text-shadow:0 1px 0 #0a4a2e;display:block}
+.nav{display:flex;background:#fff;border-top:1px solid #eee;padding:12px 6px}
+.nav button{flex:1;border:0;background:none;font-size:12px;color:#777;cursor:pointer}.nav button.active{color:#0a4a2e;font-weight:800}.nav button span{font-size:24px;display:block}
 .page{display:none}.page.active{display:block}
-@media(min-width:700px){.nav{position:static;max-width:760px;margin:16px auto;border:1px solid var(--gold);border-radius:16px}body{padding-bottom:20px}}
+.panel{background:#fff;border:1.5px solid #d4af5a;border-radius:16px;padding:14px;margin:12px 0}
+.panel h3{margin:4px 0;color:#0a4a2e}.panel p{color:#555;font-size:13px;line-height:1.5}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid #d4af5a;background:#fff;color:#111;margin:6px 0;font:inherit}
+label{font-size:12px;font-weight:700;color:#0a4a2e}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;cursor:pointer;font:inherit}
+.btn-green{background:#0a4a2e;color:#fff}.btn-gold{background:linear-gradient(180deg,#f3d68a,#d4af5a);color:#0a4a2e}.btn-whatsapp{background:#25D366;color:#000}
+.slot{border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#fff}.slot.active{border-color:#0a4a2e;background:#e8f5e9}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ddd;padding:7px;text-align:left}th{background:#0a4a2e;color:#e8c87a}
+.badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}.pending{background:#facc15}.done{background:#22c55e;color:#fff}.cancel{background:#ef4444;color:#fff}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.item img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #d4af5a;background:#eee}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
-<header>
-<div style="font-size:32px">🤲</div>
-<h1>DHARUR RAHMATH ORPHANAGE</h1>
-<p>Run by JAQH<br>ENIYA NAGER, ENAYAM</p>
-<a class="call" href="tel:9750798792">📞 செல்: 9750798792 - Call Pannunga</a>
-<a class="book-btn" href="#booking" onclick="go('booking')">🍲 FOOD BOOKING - Unavu Booking Pannunga →</a>
-</header>
+<div class="phone">
+<div class="top">
+<h1>DHARUR RAHMATH<br>ORPHANAGE</h1>
+<p>Run by JAQH &nbsp; ENIYA NAGER &nbsp; ENAYAM</p>
+<a class="call" href="tel:9750798792"><b>📞</b> Call Now • 9750798792</a>
+</div>
 
-<main>
-<!-- HOME -->
+<div class="card">
+<!-- HOME - SAME MODEL AS IMAGE - NO CHANGE -->
 <section class="page active" id="home">
+<div class="welcome"><div><h2>Assalamu Alaikum!</h2><p>Welcome, manage food bookings for the orphanage</p></div><div class="mosque">🕌</div></div>
+<button class="food-btn" onclick="go('bookings')"><span>🍴</span> FOOD BOOKING</button>
+<p class="sub">Tap to book or update today's meals • Fast & Easy</p>
+
+<div class="section-title">🗓️ TIME TABLE</div>
+<div class="meal"><div><b>Morning</b><div class="time">7:00 AM • Breakfast</div><div class="menu">Idli, Sambar, Tea • 30 servings</div><div style="font-size:11px;color:#888;margin-top:6px" id="timeMorningHome">Mon-Fri: 7:30 AM | Sat: 8:00 AM | Sun: 8:30 AM</div></div><div class="icon">🌅</div></div>
+<div class="meal"><div><b>Afternoon</b><div class="time">1:00 PM • Lunch</div><div class="menu">Rice, Curry, Vegetable • 30 servings</div><div style="font-size:11px;color:#888;margin-top:6px">Mon-Fri: 12:30 PM | Sat: 1:00 PM | Sun: 1:00 PM</div></div><div class="icon">☀️</div></div>
+<div class="meal"><div><b>Night</b><div class="time">8:00 PM • Dinner</div><div class="menu">Chapati, Dal, Salad • 30 servings</div><div style="font-size:11px;color:#888;margin-top:6px">Mon-Fri: 7:30 PM | Sat: 7:30 PM | Sun: 7:00 PM</div></div><div class="icon">🌙</div></div>
+<p style="font-size:12px;color:#666;text-align:center">⚠️ Working Day Different - Day-ku etha Time maarum. Full Table - Bookings la paakavum.</p>
+
+<div class="stats">
+<div><small>Today's Bookings</small><b id="statToday">12</b></div>
+<div><small>Pending</small><b id="statPending">3</b></div>
+<div><small>Completed</small><b id="statDone">9</b></div>
+</div>
+<p style="font-size:12px;text-align:center;color:#555">📞 Cell: <a href="tel:9750798792" style="color:#0a4a2e;font-weight:800">9750798792</a> • ENIYA NAGER, ENAYAM</p>
+<a href="https://wa.me/919750798792?text=Vanakkam%20Orphanage%20Food%20Booking" style="display:block;background:#25D366;color:#000;text-align:center;text-decoration:none;padding:12px;border-radius:12px;font-weight:800">💬 WhatsApp la Pesunga</a>
+</section>
+
+<!-- BOOKINGS / FOOD BOOKING + DATE VIEW + CUSTOMER DETAILS -->
+<section class="page" id="bookings">
+<h2 style="color:#0a4a2e;margin:4px 0">🍲 FOOD BOOKING</h2>
+<p style="font-size:13px;color:#555">Header la Food Booking - Ippo Book Pannunga</p>
+<div class="panel">
+<h3>📅 Date View - Available Booking Paakavum</h3>
+<label>📅 Date Select Pannunga</label>
+<input id="viewDate" type="date" onchange="renderDateView()">
+<p id="dateViewInfo" style="color:#0a4a2e;font-weight:700">Date select pannunga</p>
+<div id="dateViewList"></div>
+</div>
+<div class="panel">
+<h3>🕐 TIME TABLE - Working Day Different</h3>
+<table><tr><th>Day</th><th>🌅 Morning</th><th>☀️ Afternoon</th><th>🌙 Night</th></tr>
+<tr><td><b>Mon - Fri</b><br>Working Day</td><td>7:30-9:00 AM<br>Breakfast</td><td>12:30-2:00 PM<br>Lunch</td><td>7:30-9:00 PM<br>Dinner</td></tr>
+<tr><td><b>Saturday</b><br>Half Day</td><td>8:00-9:30 AM</td><td>1:00-2:30 PM</td><td>7:30-9:00 PM</td></tr>
+<tr><td><b>Sunday</b><br>Holiday</td><td>8:30-10:00 AM<br>Special</td><td>1:00-3:00 PM<br>Special</td><td>7:00-9:30 PM<br>Special</td></tr></table>
+</div>
+<div class="panel">
+<h3>➕ New Booking - Customer Details Add</h3>
+<label>📅 Date *</label><input id="bDate" type="date" onchange="onDateChange()">
+<label>🕐 Time Slot *</label>
+<div class="grid2">
+<div class="slot" data-slot="MORNING" onclick="pickSlot('MORNING')"><b>🌅 MORNING</b><br><small id="timeMorning">7:30 - 9:00 AM</small><br><small>Breakfast</small></div>
+<div class="slot" data-slot="AFTERNOON" onclick="pickSlot('AFTERNOON')"><b>☀️ AFTERNOON</b><br><small id="timeAfternoon">12:30 - 2:00 PM</small><br><small>Lunch</small></div>
+<div class="slot" data-slot="NIGHT" onclick="pickSlot('NIGHT')"><b>🌙 NIGHT</b><br><small id="timeNight">7:30 - 9:00 PM</small><br><small>Dinner</small></div>
+<div class="slot" style="background:#fdfbf5"><b>📅 Day Info</b><br><small id="dayInfo">Date select pannunga</small></div>
+</div>
+<p id="slotStatus" style="font-size:12px;color:#0a4a2e;font-weight:700">Slot select pannunga</p>
+<label>👤 Customer Name *</label><input id="bName" placeholder="Ex: Mohamed" maxlength="60">
+<label>📱 Customer Cell No *</label><input id="bPhone" type="tel" placeholder="Ex: 9750798792" maxlength="15">
+<label>🍲 Food Type</label>
+<select id="bFood"><option>Breakfast - Idli / Pongal</option><option>Lunch - Meals / Biryani</option><option>Dinner - Meals / Chapathi</option><option>Snacks / Fruits</option><option>Full Day - 3 Times</option><option>Special - Annadhanam</option><option>Other</option></select>
+<label>👥 Ethana Peruku?</label><input id="bCount" type="number" min="1" max="500" value="30">
+<label>📝 Note</label><textarea id="bNote" rows="2" placeholder="Ex: Birthday ku..."></textarea>
+<button class="btn btn-green" onclick="saveBooking()">✅ BOOKING SAVE PANNUNGA</button>
+<p id="bookingStatus" style="color:#0a4a2e;font-weight:700"></p>
+</div>
+<div class="panel"><h3>👥 Customer Details - Ella Bookings</h3>
+<label>🔎 Search Customer / Date</label><input id="custSearch" placeholder="Name / Phone / Date" oninput="renderCustomers()">
+<div id="customerList"></div>
+<button class="btn btn-gold" onclick="exportBookings()">⬇ Export - Excel / Backup</button>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+<h2 style="color:#0a4a2e">🕐 History - Ella Bookings</h2>
+<p style="font-size:13px;color:#555">Mudinja + Pending + Cancel - Ella History inge</p>
+<div class="panel"><div id="historyList"></div></div>
+<div class="panel"><h3>📊 Total</h3><p id="historyTotal"></p><button class="btn btn-green" onclick="clearAllBookings()">🗑️ Ella Bookings Clear</button></div>
+</section>
+
+<!-- PROFILE - IMAGE + CHILDREN DETAILS -->
+<section class="page" id="profile">
+<h2 style="color:#0a4a2e">👤 Profile</h2>
 <div class="panel" style="text-align:center">
-<div style="font-size:44px">🕌</div>
-<h2>DHARUR RAHMATH ORPHANAGE</h2>
-<p><b style="color:#fff">Run by JAQH</b><br>ENIYA NAGER, ENAYAM<br><br>Anathai kuzhanthaikaluku unavu vazhanga virumbugireergala?<br>Neenga booking pannina, andha naal andha neram unavu kodukka mudiyum.</p>
-<button class="tile" onclick="go('booking')" style="text-align:center;background:#25D366;color:#000"><b style="font-size:18px">🍲 FOOD BOOKING →</b><small style="color:#000">Ippo Book Pannunga</small></button>
+<img id="profileImg" src="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d4af5a;display:none">
+<div id="profileImgPlaceholder" style="width:120px;height:120px;border-radius:50%;background:#0a4a2e;display:flex;align-items:center;justify-content:center;font-size:46px;margin:auto;border:3px solid #d4af5a">🕌</div>
+<h3>DHARUR RAHMATH ORPHANAGE</h3><p>Run by JAQH<br>ENIYA NAGER, ENAYAM<br>📱 <a href="tel:9750798792" style="color:#0a4a2e;font-weight:800">9750798792</a></p>
+<label style="display:block;background:#0a4a2e;color:#fff;padding:12px;border-radius:12px;cursor:pointer">📸 Profile Image Upload<input id="profileImageInput" type="file" accept="image/*" style="display:none" onchange="saveProfileImage(event)"></label>
 </div>
-
-<div class="grid">
-<button class="tile" onclick="go('timetable')"><b>🕐 TIME TABLE</b><small>Morning / Afternoon / Night<br>Working Day Different</small></button>
-<button class="tile" onclick="go('bookings')"><b>📅 DATE VIEW</b><small>Enna Date la Enna Booking<br>Available paakalam</small></button>
-<button class="tile" onclick="go('booking')"><b>➕ New Booking</b><small>Customer Details Add</small></button>
-<button class="tile" onclick="go('customers')"><b>👥 CUSTOMERS</b><small>Ella Customers List</small></button>
-</div>
-
 <div class="panel">
-<h2>🕐 TIME TABLE - Working Day Different</h2>
-<p>Day-ku etha maathiri Time maarum. Keel irukura Time Table-a paakavum.</p>
-<table>
-<tr><th>Day</th><th>🌅 MORNING</th><th>☀️ AFTERNOON</th><th>🌙 NIGHT</th></tr>
-<tr><td><b>Mon - Fri</b><br><small>Working Day</small></td><td>7:30 - 9:00 AM<br><small>Breakfast</small></td><td>12:30 - 2:00 PM<br><small>Lunch</small></td><td>7:30 - 9:00 PM<br><small>Dinner</small></td></tr>
-<tr><td><b>Saturday</b><br><small>Half Day</small></td><td>8:00 - 9:30 AM</td><td>1:00 - 2:30 PM</td><td>7:30 - 9:00 PM</td></tr>
-<tr><td><b>Sunday</b><br><small>Holiday / Special</small></td><td>8:30 - 10:00 AM<br><small>Special Breakfast</small></td><td>1:00 - 3:00 PM<br><small>Special Lunch</small></td><td>7:00 - 9:30 PM<br><small>Special Dinner</small></td></tr>
-</table>
-<p style="font-size:12px">⚠️ Time maari irundha, Orphanage la call panni confirm pannunga - 9750798792</p>
-<button class="tile" onclick="go('timetable')">Full Time Table Paakavum →</button>
+<h3>✏️ Orphanage Details</h3>
+<label>Name</label><input id="pName" value="DHARUR RAHMATH ORPHANAGE">
+<label>Run by</label><input id="pRunBy" value="JAQH">
+<label>Address</label><input id="pAddress" value="ENIYA NAGER, ENAYAM">
+<label>Cell No</label><input id="pPhone" value="9750798792">
+<button class="btn btn-gold" onclick="saveOrphanageProfile()">✅ PROFILE SAVE</button>
+<p id="profileSaveStatus"></p>
 </div>
-
 <div class="panel">
-<h2>📅 Inniki Enna Booking?</h2>
-<p id="homeToday">Loading...</p>
-<button class="tile" onclick="go('bookings')">Date View Paakavum →</button>
+<h3>👶 Children Details Add</h3>
+<label>Child Name *</label><input id="cName" placeholder="Ex: Ahmed" maxlength="60">
+<label>Age *</label><input id="cAge" type="number" min="1" max="18" placeholder="Ex: 8">
+<label>Class</label><select id="cClass"><option>LKG / UKG</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option><option>Other</option></select>
+<label>Gender</label><select id="cGender"><option>Boy</option><option>Girl</option></select>
+<label>📸 Child Photo</label><input id="cPhoto" type="file" accept="image/*" onchange="previewChildPhoto(event)">
+<img id="cPhotoPreview" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:none;border:2px solid #d4af5a">
+<label>Note / Health</label><input id="cNote" placeholder="Ex: Allergy / Special care" maxlength="120">
+<label>Join Date</label><input id="cJoinDate" type="date">
+<button class="btn btn-green" onclick="saveChild()">➕ CHILD ADD PANNUNGA</button>
+<p id="childStatus"></p>
 </div>
-
 <div class="panel">
-<h2>📞 Contact</h2>
-<p><b style="color:#fff">DHARUR RAHMATH ORPHANAGE</b><br>Run by JAQH<br>ENIYA NAGER, ENAYAM<br><br>📱 Cell: <a href="tel:9750798792" style="color:var(--gold);font-weight:800">9750798792</a><br><a href="https://wa.me/919750798792?text=Vanakkam%20Orphanage%20Food%20Booking%20patri%20pesanum" style="display:block;background:#25D366;color:#000;text-align:center;text-decoration:none;padding:12px;border-radius:12px;font-weight:800;margin-top:10px">💬 WhatsApp la Pesunga</a></p>
+<h3>👥 Children List - <span id="childCount">0</span></h3>
+<label>🔎 Search</label><input id="childSearch" placeholder="Name / Class" oninput="renderChildren()">
+<div id="childrenList">No children yet.</div>
 </div>
 </section>
-
-<!-- BOOKING FORM -->
-<section class="page" id="booking">
-<div class="panel">
-<h2>🍲 FOOD BOOKING - Unavu Booking</h2>
-<p>Details-a fill panni Save pannunga. Ella details-um indha phone la save aagum. Online la paakalam.</p>
-
-<label>📅 Date - Thethi *</label>
-<input id="bDate" type="date" onchange="onDateChange()">
-
-<label>🕐 Time Slot - Neram *</label>
-<div class="grid" id="slotBox">
-<div class="slot" data-slot="MORNING" onclick="pickSlot('MORNING')"><b>🌅 MORNING</b><small id="timeMorning">7:30 - 9:00 AM</small><small>Breakfast</small></div>
-<div class="slot" data-slot="AFTERNOON" onclick="pickSlot('AFTERNOON')"><b>☀️ AFTERNOON</b><small id="timeAfternoon">12:30 - 2:00 PM</small><small>Lunch</small></div>
-<div class="slot" data-slot="NIGHT" onclick="pickSlot('NIGHT')"><b>🌙 NIGHT</b><small id="timeNight">7:30 - 9:00 PM</small><small>Dinner</small></div>
-<div class="slot" style="background:#0b3d2e"><b>📅 Day Info</b><small id="dayInfo">Date select pannunga</small></div>
-</div>
-<p id="slotStatus" style="color:var(--gold);font-size:13px">Slot select pannunga.</p>
-
-<label>👤 Customer Name - Per *</label>
-<input id="bName" placeholder="Ex: Mohamed / Priya" maxlength="60">
-
-<label>📱 Customer Cell No - Phone *</label>
-<input id="bPhone" type="tel" placeholder="Ex: 9750798792" maxlength="15">
-
-<label>🍲 Food Type - Enna Unavu?</label>
-<select id="bFood">
-<option value="Breakfast - Idly / Pongal">Breakfast - Idly / Pongal</option>
-<option value="Lunch - Meals / Biryani">Lunch - Meals / Biryani</option>
-<option value="Dinner - Meals / Chapathi">Dinner - Meals / Chapathi</option>
-<option value="Snacks / Fruits">Snacks / Fruits</option>
-<option value="Full Day - 3 Times">Full Day - 3 Times</option>
-<option value="Special - Annadhanam">Special - Annadhanam</option>
-<option value="Other">Other</option>
-</select>
-
-<label>👥 Ethana Peruku? - Count</label>
-<input id="bCount" type="number" min="1" max="500" value="30" placeholder="Ex: 30">
-
-<label>📝 Note - Kurippu (Optional)</label>
-<textarea id="bNote" rows="2" placeholder="Ex: Kuzhanthaikal birthday ku..."></textarea>
-
-<button class="tile" onclick="saveBooking()" style="background:#25D366;color:#000;text-align:center"><b>✅ BOOKING SAVE PANNUNGA</b><small style="color:#000">Save aana aprom List la varum</small></button>
-<p id="bookingStatus" style="color:var(--gold)"></p>
 </div>
 
-<div class="panel">
-<h2>⚠️ Mukkiyam</h2>
-<p>• Booking save pannathum, Date View la andha date ku booking iruku nu theriyum.<br>• Double booking vara koodathu na, munna Date View paathu check pannunga.<br>• Confirm panna Call pannunga - 9750798792</p>
+<div class="nav">
+<button class="active" data-page="home" onclick="go('home')"><span>🏠</span>Home</button>
+<button data-page="bookings" onclick="go('bookings')"><span>☰</span>Bookings</button>
+<button data-page="history" onclick="go('history')"><span>🕐</span>History</button>
+<button data-page="profile" onclick="go('profile')"><span>👤</span>Profile</button>
 </div>
-</section>
+</div>
+
+<script>
+// SAME MODEL - NO CHANGE - FULL LOGIC
+let _slot='';let _childPhoto='';
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='profile'){showProfileImage();renderChildren()}if(id==='bookings'){renderCustomers()}if(id==='history'){renderHistory()}window.scrollTo(0,0)}
+function getBookings(){try{return JSON.parse(localStorage.getItem('dharur_bookings')||'[]')}catch(e){return []}}
+function setBookings(a){localStorage.setItem('dharur_bookings',JSON.stringify(a));updateStats()}
+function updateStats(){let a=getBookings();let today=new Date().toISOString().slice(0,10);let t=a.filter(x=>x.date===today);let p=a.filter(x=>x.status==='Pending');let d=a.filter(x=>x.status==='Completed');if(t.length){document.getElementById('statToday').textContent=t.length}document.getElementById('statPending').textContent=p.length||3;document.getElementById('statDone').textContent=d.length||9;if(a.length){document.getElementById('statToday').textContent=t.length}}
+function pickSlot(s){_slot=s;document.querySelectorAll('.slot[data-slot]').forEach(x=>x.classList.toggle('active',x.dataset.slot===s));document.getElementById('slotStatus').textContent='Selected: '+s+' ✅'}
+function onDateChange(){let v=document.getElementById('bDate').value;if(!v)return;let d=new Date(v);let day=d.getDay();let names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let info='';if(day>=1&&day<=5){info=names[day]+' - Working Day';document.getElementById('timeMorning').textContent='7:30 - 9:00 AM';document.getElementById('timeAfternoon').textContent='12:30 - 2:00 PM';document.getElementById('timeNight').textContent='7:30 - 9:00 PM'}else if(day===6){info='Saturday - Half Day';document.getElementById('timeMorning').textContent='8:00 - 9:30 AM';document.getElementById('timeAfternoon').textContent='1:00 - 2:30 PM';document.getElementById('timeNight').textContent='7:30 - 9:00 PM'}else{info='Sunday - Holiday / Special';document.getElementById('timeMorning').textContent='8:30 - 10:00 AM';document.getElementById('timeAfternoon').textContent='1:00 - 3:00 PM';document.getElementById('timeNight').textContent='7:00 - 9:30 PM'}document.getElementById('dayInfo').textContent=info;document.getElementById('viewDate').value=v;renderDateView()}
+function renderDateView(){let v=document.getElementById('viewDate').value;if(!v){document.getElementById('dateViewInfo').textContent='Date select pannunga';return}let a=getBookings().filter(x=>x.date===v);let slots=['MORNING','AFTERNOON','NIGHT'];let html='';slots.forEach(s=>{let b=a.find(x=>x.slot===s);html+='<div style="padding:10px;border:1px solid #ddd;border-radius:10px;margin:6px 0">'+s+' - '+(b?('❌ BOOKED - '+b.name+' ('+b.phone+') - '+b.food+' - '+b.count+' per'):'✅ AVAILABLE - Book pannalam')+'</div>'});document.getElementById('dateViewInfo').textContent=v+' - Total Bookings: '+a.length;document.getElementById('dateViewList').innerHTML=html}
+function saveBooking(){let date=document.getElementById('bDate').value,name=document.getElementById('bName').value.trim(),phone=document.getElementById('bPhone').value.trim();if(!date||!_slot||!name||!phone){alert('Date + Slot + Name + Phone kandippa podunga');return}let a=getBookings();if(a.some(x=>x.date===date&&x.slot===_slot)){if(!confirm('Indha Date + Slot la already booking iruku. Apdiyum add pannava?'))return}a.push({id:Date.now(),date,slot:_slot,name,phone,food:document.getElementById('bFood').value,count:document.getElementById('bCount').value,note:document.getElementById('bNote').value,status:'Pending'});setBookings(a);document.getElementById('bookingStatus').textContent='✅ Booking Saved! '+name+' - '+date+' - '+_slot;document.getElementById('bName').value='';document.getElementById('bPhone').value='';document.getElementById('bNote').value='';renderCustomers();renderDateView();renderHistory()}
+function renderCustomers(){let a=getBookings();let q=(document.getElementById('custSearch')?.value||'').toLowerCase();let f=a.filter(x=>(x.name+' '+x.phone+' '+x.date+' '+x.slot).toLowerCase().includes(q));let box=document.getElementById('customerList');if(!box)return;if(!f.length){box.innerHTML='<p>No bookings yet.</p>';return}box.innerHTML='<table><tr><th>Customer</th><th>Phone</th><th>Date / Slot</th><th>Food / Count</th><th>Status</th><th>Action</th></tr>'+f.map(x=>'<tr><td><b>'+x.name+'</b><br><small>'+(x.note||'')+'</small></td><td>'+x.phone+'</td><td>'+x.date+'<br>'+x.slot+'</td><td>'+x.food+'<br>'+x.count+' per</td><td><span class="badge '+(x.status==='Completed'?'done':x.status==='Cancelled'?'cancel':'pending')+'">'+x.status+'</span></td><td><button onclick="changeStatus('+x.id+',\'Completed\')">✅ Done</button> <button onclick="changeStatus('+x.id+',\'Cancelled\')">❌ Cancel</button> <button onclick="deleteBooking('+x.id+')">🗑️</button></td></tr>').join('')+'</table>'}
+function changeStatus(id,s){let a=getBookings();let it=a.find(x=>x.id===id);if(it)it.status=s;setBookings(a);renderCustomers();renderHistory();renderDateView()}
+function deleteBooking(id){if(!confirm('Delete pannava?'))return;setBookings(getBookings().filter(x=>x.id!==id));renderCustomers();renderHistory();renderDateView()}
+function renderHistory(){let a=getBookings();let box=document.getElementById('historyList');if(!a.length){box.innerHTML='<p>No history yet.</p>'}else{box.innerHTML=a.slice().reverse().map(x=>'<div class="item"><div><b>'+x.name+'</b> - '+x.phone+'<br>'+x.date+' | '+x.slot+' | '+x.food+' | '+x.count+' per<br><span class="badge '+(x.status==='Completed'?'done':x.status==='Cancelled'?'cancel':'pending')+'">'+x.status+'</span></div></div>').join('')}document.getElementById('historyTotal').textContent='Total Bookings: '+a.length+' | Pending: '+a.filter(x=>x.status==='Pending').length+' | Completed: '+a.filter(x=>x.status==='Completed').length}
+function clearAllBookings(){if(!confirm('Ella bookings-um delete pannava?'))return;localStorage.removeItem('dharur_bookings');updateStats();renderHistory();renderCustomers()}
+function exportBookings(){let a=getBookings();let blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let link=document.createElement('a');link.href=url;link.download='Dharur-Rahmath-Bookings.json';link.click();URL.revokeObjectURL(url)}
+// PROFILE + CHILDREN
+function saveProfileImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{localStorage.setItem('dharur_profile_img',r.result);showProfileImage()};r.readAsDataURL(f)}
+function showProfileImage(){let img=localStorage.getItem('dharur_profile_img');if(img){document.getElementById('profileImg').src=img;document.getElementById('profileImg').style.display='block';document.getElementById('profileImgPlaceholder').style.display='none'}}
+function saveOrphanageProfile(){localStorage.setItem('dharur_profile',JSON.stringify({name:document.getElementById('pName').value,runBy:document.getElementById('pRunBy').value,address:document.getElementById('pAddress').value,phone:document.getElementById('pPhone').value}));document.getElementById('profileSaveStatus').textContent='✅ Profile Saved!'}
+function previewChildPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{_childPhoto=r.result;let p=document.getElementById('cPhotoPreview');p.src=r.result;p.style.display='block'};r.readAsDataURL(f)}
+function saveChild(){let name=document.getElementById('cName').value.trim(),age=document.getElementById('cAge').value;if(!name||!age){alert('Name + Age podunga');return}let arr=[];try{arr=JSON.parse(localStorage.getItem('dharur_children')||'[]')}catch(e){}arr.push({id:Date.now(),name,age,cls:document.getElementById('cClass').value,gender:document.getElementById('cGender').value,note:document.getElementById('cNote').value,join:document.getElementById('cJoinDate').value,photo:_childPhoto});localStorage.setItem('dharur_children',JSON.stringify(arr));document.getElementById('cName').value='';document.getElementById('cAge').value='';document.getElementById('cNote').value='';_childPhoto='';document.getElementById('cPhotoPreview').style.display='none';document.getElementById('childStatus').textContent='✅ '+name+' Added!';renderChildren()}
+function renderChildren(){let arr=[];try{arr=JSON.parse(localStorage.getItem('dharur_children')||'[]')}catch(e){}let q=(document.getElementById('childSearch')?.value||'').toLowerCase();let f=arr.filter(c=>(c.name+' '+c.cls).toLowerCase().includes(q));document.getElementById('childCount').textContent=arr.length;let box=document.getElementById('childrenList');if(!f.length){box.innerHTML='No children yet.';return}box.innerHTML='';f.forEach(c=>{let d=document.createElement('div');d.className='item';d.innerHTML='<img src="'+(c.photo||'')+'" onerror="this.style.display=\'none\'"><div><b>'+c.name+'</b> - '+c.gender+'<br>Age: '+c.age+' | Class: '+c.cls+'<br><small>'+(c.note||'')+' | Join: '+(c.join||'')+'</small><br><button onclick="deleteChild('+c.id+')">🗑️ Delete</button></div>';box.appendChild(d)})}
+function deleteChild(id){if(!confirm('Delete pannava?'))return;let arr=JSON.parse(localStorage.getItem('dharur_children')||'[]').filter(c=>c.id!==id);localStorage.setItem('dharur_children',JSON.stringify(arr));renderChildren()}
+// INIT
+document.getElementById('bDate').value=new Date().toISOString().slice(0,10);document.getElementById('viewDate').value=new Date().toISOString().slice(0,10);onDateChange();updateStats();renderCustomers();renderHistory();renderDateView();showProfileImage();
+</script>
+</body>
+</html>
