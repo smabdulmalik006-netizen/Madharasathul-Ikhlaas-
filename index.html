@@ -1,31 +1,383 @@
-# V48 — Final Release Candidate Audit
-
-## Source and preservation
-- Built from the exact supplied `MADRASATHUL_IKHLAAS_Version47.zip`.
-- Retained the existing `index.html`, manifest, service worker, Netlify configuration, Edge Function, README, and V44–V47 audit notes.
-- No application feature or source module was intentionally removed or rewritten in this audit-only release candidate.
-
-## Static checks completed in this build
-- ZIP archive integrity check: passed.
-- All 3 inline JavaScript blocks in `index.html`: `node --check` passed.
-- `netlify.toml` publish directory and Edge Function route declaration are present.
-- Local bookmark (`mii_saved_refs`), notes (`mii_notes`), and reading-progress (`mii_reading_progress`) storage references are present.
-- No literal `href="http...` external anchor was found in `index.html` during this scan.
-
-## Important limitations — not yet a production sign-off
-- These are static checks only. No live Netlify deployment, browser/device test, real API response test, audio playback test, OAuth test, or account/cloud-sync test was performed.
-- The app's existing proxy still contacts its configured upstream API hosts from Netlify Edge. It keeps the browser request on the app's own domain, but it is not an internet-disconnected/offline-only data system.
-- Google OAuth, server-side user accounts, and cross-device cloud sync remain unconfigured as documented in V47.
-- Translation and Tafsir catalogues do not prove that every requested translation/tafsir edition is licensed, available, or returning correct verse-aligned content. Verify source, edition, language, attribution, and licensing before enabling each dataset.
-- No exhaustive religious-content review has been performed. Do not treat this audit as a guarantee that every existing string or resource has been checked for shirk-related wording, authenticity, or scholarly accuracy. Review Quran, translation, hadith, dua, and tafsir content with reliable sources before public release.
-- The user's own Netlify site must be deployed and tested before calling this production-ready.
-
-## Deployment checklist
-1. Deploy the contents of this folder as the Netlify site root (the folder containing `index.html` and `netlify.toml`).
-2. Confirm the Netlify Edge Function is deployed and `/api-proxy/...` responds as expected.
-3. Test on Android Chrome and desktop: home/search, surah open, Arabic rendering, translations, word-by-word, tafsir, audio/range requests, settings, bookmarks, notes, progress, backup import/export, and internal navigation.
-4. Confirm no user-facing action opens another website; check login behavior separately because OAuth is not configured.
-5. Complete a source-by-source religious-content and licensing review before public release.
-
-## Release status
-**V48 is a statically checked final-release candidate, not a verified live production release.**
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="description" content="MADRASATHUL IKHLAAS — Quran and Islamic learning app. User navigation stays on this website; religious content must be carefully sourced and free of shirk wording.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b2e"><link rel="manifest" href="manifest.webmanifest">
+<title>MADRASATHUL IKHLAAS · V45</title>
+<style>
+:root{--bg:#071e19;--panel:#0d3329;--gold:#c9a85a;--text:#f7f1df;--muted:#c5c0ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;padding:16px 16px 100px}
+header{text-align:center;padding:26px 8px 18px}header .mark{font-size:34px;color:var(--gold)}h1{font-size:22px;letter-spacing:1px;margin:8px 0}h2{font-size:20px;color:var(--gold)}
+p{color:var(--muted);line-height:1.55}.panel{background:var(--panel);border:1px solid #c9a85a55;border-radius:18px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#164638;border:1px solid #c9a85a66;border-radius:14px;color:var(--text);padding:16px;text-align:left;min-height:90px}
+.tile b{display:block;margin-bottom:7px}.tile small{color:var(--muted)}
+button{cursor:pointer;font:inherit}.nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#05271f;border-top:1px solid var(--gold);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:7px 0}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--gold);font-weight:bold}
+.page{display:none;max-width:760px;margin:auto}.page.active{display:block}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#092820;color:white;margin:8px 0}
+.item{padding:12px;border-bottom:1px solid #ffffff22}.tag{color:var(--gold);font-size:12px}
+@media(min-width:700px){.nav{position:static;max-width:760px;margin:20px auto;border:1px solid var(--gold);border-radius:16px}.grid{grid-template-columns:repeat(3,1fr)}body{padding-bottom:20px}}
+</style></head>
+<body>
+<script>
+/* V43: same-origin network guard. Known Quran/prayer/audio services are routed through Netlify Edge Function. */
+(()=>{
+ window.miiAudioProxyUrl=(value)=>{try{const u=new URL(String(value||''),location.href);if(u.origin===location.origin)return u.pathname+u.search;if(u.hostname==='audio.qurancdn.com')return '/api-proxy/audio/'+u.pathname.replace(/^\/+/, '')+u.search;return ''}catch(e){return ''}};
+ const nativeFetch=window.fetch.bind(window);
+ window.fetch=(input,init)=>{
+  const raw=typeof input==='string'?input:(input&&input.url)||String(input);
+  let u;try{u=new URL(raw,location.href)}catch(e){return Promise.reject(new Error('Invalid request URL.'))}
+  if(u.origin!==location.origin){return Promise.reject(new Error('External network request blocked. Configure a same-origin /api-proxy endpoint on this Netlify site.'))}
+   return nativeFetch(input,init);
+ };
+ const descriptor=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
+ if(descriptor&&descriptor.set){Object.defineProperty(HTMLMediaElement.prototype,'src',{...descriptor,set(value){
+  let next=String(value||'');
+  try{const u=new URL(next,location.href);if(u.origin!==location.origin){if(u.hostname==='audio.qurancdn.com'){next='/api-proxy/audio/'+u.pathname.replace(/^\/+/, '')+u.search}else{console.warn('External media URL blocked by V43 same-origin policy.');this.removeAttribute('src');return}}}catch(e){this.removeAttribute('src');return}
+  descriptor.set.call(this,next);
+ }});}
+})();
+</script>
+<header><div class="mark">۞</div><h1>MADRASATHUL IKHLAAS</h1><p>Quran Learning Companion · குர்ஆன் கற்றல் செயலி · V45</p></header>
+<main>
+<section class="page active" id="home">
+ <div class="panel"><div class="tag">WELCOME · வரவேற்பு</div><h2>السلام عليكم</h2><p>Read, learn and reflect — Tamil + English interface.</p></div>
+ <div class="grid">
+  <button class="tile" onclick="go('quran')"><b>📖 Quran</b><small>114 Surahs · திருக்குர்ஆன்</small></button>
+  <button class="tile" onclick="go('juz')"><b>📚 Juz</b><small>Browse 1–30 Juz</small></button>
+  <button class="tile" onclick="go('bookmarks')"><b>🔖 Bookmarks</b><small>Saved references</small></button>
+  <button class="tile" onclick="go('wordbyword')"><b>🔤 Word-by-Word</b><small>ஒவ்வொரு சொல்லின் பொருள்</small></button>
+  <button class="tile" onclick="go('search')"><b>🔎 Quran Search</b><small>Arabic · Tamil · English</small></button>
+  <button class="tile" onclick="go('hifz');renderHifz()"><b>🧠 Hifz & Memorization</b><small>حفظ · மனப்பாடம்</small></button>
+  <button class="tile" onclick="go('hadith');renderHadithBookmarks()"><b>📜 Hadith & Islamic Learning</b><small>Bukhari · Muslim · Nawawi 40</small></button>
+  <button class="tile" onclick="go('dua');restoreDuaProxy();renderDuaBookmarks();renderDuaProgress()"><b>🤲 Hisnul Muslim & Duas</b><small>أذكار · காலை / மாலை திக்ர்</small></button>
+  <button class="tile" onclick="go('islamicCalendar');initIslamicCalendar()"><b>🕌 Islamic Calendar & Prayer</b><small>Hijri · Salah · Qibla · Ramadan</small></button>
+  <button class="tile" onclick="go('learning');restoreLearningProxy()"><b>🌙 Islamic Knowledge & Learning</b><small>Asma ul Husna · Seerah · Quiz · History</small></button>
+  <button class="tile" onclick="go('ramadan');initRamadan()"><b>🌙 Ramadan Special</b><small>Fasting · Taraweeh · Last 10 Nights · Zakat</small></button>
+  <button class="tile" onclick="go('mosque');initMosqueModule()"><b>🕌 Mosque & Community</b><small>Mosque Directory · Jummah · Events · Announcements</small></button>
+  <button class="tile" onclick="go('books');initBooksLibrary()"><b>📚 Islamic Books Library</b><small>Book Catalogue · Search · Reading Progress</small></button>
+  <button class="tile" onclick="go('courses');initCoursesModule()"><b>🎓 Islamic Courses & Learning</b><small>Quran · Tajweed · Arabic · Hadith Studies</small></button>
+  <button class="tile" onclick="go('kids');initKidsModule()"><b>🧒 Kids Islamic Learning</b><small>Arabic Letters · Stories · Duas · Quiz · Rewards</small></button>
+  <button class="tile" onclick="go('family');initFamilyModule()"><b>👨‍👩‍👧‍👦 Women & Family Guide</b><small>Family Learning · Parenting · Study Planner · Guidance</small></button>
+  <button class="tile" onclick="go('finance');initFinanceModule()"><b>💰 Islamic Finance & Zakat</b><small>Gold · Silver · Savings · Business Assets · Zakat Records</small></button>
+  <button class="tile" onclick="go('hajjUmrah');initHajjUmrahModule()"><b>🕋 Hajj & Umrah Guide</b><small>Step-by-step · Counters · Checklist · Progress</small></button>
+  <button class="tile" onclick="go('inheritance');initInheritance()"><b>⚖️ Islamic Inheritance & Wasiyyah</b><small>Estate · Debts · Heirs · Will Notes</small></button>
+  <button class="tile" onclick="go('nikah');initNikahModule()"><b>💍 Islamic Marriage (Nikah) & Family Guide</b><small>Nikah preparation · Rights · Responsibilities · Checklist</small></button>
+  <button class="tile" onclick="go('parenting');initParentingModule()"><b>🌱 Islamic Parenting & Children Learning</b><small>Good habits · Character · Parent planner · Learning goals</small></button>
+  <button class="tile" onclick="go('dailyLife');initDailyLife()"><b>🌿 Islamic Daily Life & Sunnah Guide</b><small>Food · Clothing · Travel · Sleep · Daily habits</small></button>
+  <button class="tile" onclick="go('personalGrowth');initPersonalGrowth()"><b>🌟 Islamic Personal Development & Character Building</b><small>Good character · Self-discipline · Reflection · Goals</small></button>
+  <button class="tile" onclick="go('knowledgeQuiz');initKnowledgeQuiz()"><b>📝 Islamic Knowledge Quiz & Exam System</b><small>Practice questions · Score · Review · Progress</small></button>
+  <button class="tile" onclick="go('settings')"><b>⚙️ Settings</b><small>Reading preferences</small></button>
+  <button class="tile" onclick="go('about')"><b>ℹ️ About</b><small>About the app</small></button>
+  <button class="tile" onclick="go('contact')"><b>✉️ Contact</b><small>Contact details</small></button>
+  <button class="tile" onclick="go('profile')"><b>👤 My Profile</b><small>Local profile · சாதனத்தில் சேமிப்பு</small></button>
+ </div>
+ <div class="panel"><h2>Continue Reading</h2><p id="homeProgress">உங்கள் கடைசி வாசிப்பு விவரம் இங்கே காட்டப்படும்.</p><button class="tile" onclick="resumeReading()">Continue Reading →</button></div>
+ <div class="panel"><h2>Popular Surahs</h2><p>Yasin · Ar-Rahman · Al-Mulk · Al-Kahf</p></div>
+</section>
+<section class="page" id="quran"><div class="panel"><h2>Quran · القرآن</h2><p>Choose a Surah and Ayah reference to open the reading interface.</p>
+ <label for="readSurah">Surah number (1–114)</label><input id="readSurah" type="number" min="1" max="114" value="1">
+ <label for="readAyah">Ayah number</label><input id="readAyah" type="number" min="1" value="1">
+ <button class="tile" onclick="openReader()">Open Reading Page · வாசிக்க</button>
+ <input id="surahSearch" placeholder="Search Surah name / number" oninput="filterSurahs()"><div id="surahList"></div></div></section>
+<section class="page" id="reader">
+ <div class="panel">
+  <h2>Quran Reading · குர்ஆன் வாசிப்பு · V21</h2>
+  <p id="readerRef">Surah 1 · Ayah 1</p>
+  <div class="panel" id="surahInfoCard"><div class="tag">SURAH INFORMATION · ஸூரா விவரம்</div><h2 id="surahInfoName">Al-Fatihah · الفاتحة</h2><p id="surahInfoMeta">Loading Surah details…</p></div>
+  <div class="grid"><button class="tile" type="button" onclick="setReadingMode('verse')">Verse-by-Verse · வசனம் வாரியாக</button><button class="tile" type="button" onclick="setReadingMode('continuous')">Continuous Reading · தொடர்ச்சியாக</button></div>
+  <p id="readingModeStatus" class="tag">Reading mode: Verse-by-Verse</p>
+  <div id="continuousAyahs" class="panel" hidden></div>
+  <div id="bismillahLine" dir="rtl" lang="ar" style="text-align:center;font-size:28px;line-height:2;color:var(--gold)"></div>
+  <label for="scriptChoice">Arabic Script</label>
+  <select id="scriptChoice" onchange="saveReaderPrefs()"><option value="Uthmani">Uthmani</option><option value="IndoPak">IndoPak</option></select>
+  <label for="readerFont">Arabic Font Size</label>
+  <select id="readerFont" onchange="applyReaderFont()"><option value="1">1 · Small</option><option value="2">2</option><option value="3" selected>3 · Medium</option><option value="4">4</option><option value="5">5 · Large</option></select>
+  <div class="panel" style="text-align:center">
+   <div class="tag">ARABIC TEXT</div>
+   <div id="arabicPlaceholder" dir="rtl" lang="ar" style="font-size:28px;line-height:2">அரபி வசனத்தைப் பெற இணையத்துடன் இணைக்கவும்.</div>
+  </div>
+  <label for="translationChoice">Translation</label>
+  <select id="translationChoice" onchange="saveReaderPrefs();loadCurrentAyah()">
+   <option value="en.sahih">English – Sahih International</option>
+  </select>
+  <p id="translationEditionStatus" class="tag" role="status" aria-live="polite">Requested editions are checked against the live source catalogue before they are offered.</p>
+  <div class="panel"><div class="tag">TRANSLATION</div><p id="translationPlaceholder">Translation will load from the selected edition.</p></div>
+  <p id="quranLoadStatus" class="tag" role="status" aria-live="polite">Quran source: AlQuran Cloud API · Internet required for first load.</p>
+  <div class="panel" id="audioPanel">
+   <h2>🎧 Quran Audio · குர்ஆன் ஓதல்</h2>
+   <label for="qariChoice">Reciter / Qari</label>
+   <select id="qariChoice" onchange="saveAudioPrefs()">
+    <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+    <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
+    <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+    <option value="ar.husarymujawwad">Mahmoud Khalil Al-Husary (Mujawwad)</option>
+    <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
+    <option value="ar.muhammadjibreel">Muhammad Jibreel</option>
+    <option value="ar.abdullahbasfar">Abdullah Basfar</option>
+    <option value="ar.saoodshuraym">Saud Ash-Shuraim</option>
+    <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+    <option value="ar.ahmedajamy">Ahmed Al-Ajamy</option>
+   </select>
+   <div class="grid">
+    <button class="tile" onclick="playCurrentAyah()">▶ Play this Ayah</button>
+    <button class="tile" onclick="playFullSurah()">▶ Play Full Surah</button>
+    <button class="tile" onclick="pauseQuranAudio()">⏸ Pause</button>
+    <button class="tile" onclick="skipAudio(-1)">⏮ Previous track</button><button class="tile" onclick="skipAudio(1)">⏭ Next track</button>
+    <button class="tile" onclick="stopQuranAudio()">■ Stop</button>
+   </div>
+   <label><input id="repeatAudio" type="checkbox" style="width:auto" onchange="saveAudioPrefs()"> Repeat current Ayah</label>
+   <label for="audioSpeed">Playback speed</label><select id="audioSpeed" onchange="setAudioSpeed()"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+   <audio id="quranAudio" controls preload="none" style="width:100%;margin-top:10px"></audio>
+   <p id="audioStatus" role="status" aria-live="polite">Select a reciter and play an Ayah or the full Surah. Internet required.</p>
+   <button class="tile" onclick="downloadCurrentAudio()">⬇ Download / Save current audio</button>
+  </div>
+  <div class="grid">
+   <button class="tile" onclick="moveAyah(-1)">← Previous Ayah</button>
+   <button class="tile" onclick="moveAyah(1)">Next Ayah →</button>
+   <button class="tile" onclick="saveCurrentBookmark()">🔖 Bookmark</button>
+   <button class="tile" onclick="go('bookmarks')">My Bookmarks</button>
+   <button class="tile" onclick="openTafsir()">📚 Read Tafsir · தஃப்ஸீர்</button>
+   <button class="tile" onclick="openWordByWord()">🔤 Word-by-Word · சொல்லுக்குச் சொல்</button>
+  </div>
+ </div>
+</section>
+<section class="page" id="tafsir">
+ <div class="panel">
+  <h2>Tafsir · தஃப்ஸீர்</h2>
+  <p id="tafsirRef">Select an Ayah in Quran Reader to view its Tafsir.</p>
+  <label for="tafsirSource">Tafsir source / நூல்</label>
+  <select id="tafsirSource" onchange="loadTafsir()"><option value="">Loading available Tafsir sources…</option></select>
+  <div class="tag">Available sources are loaded from the live provider catalogue. A source appears only when its exact title is returned; editions and language must be checked.</div>
+  <div class="panel" style="margin-top:12px"><div class="tag">TAFSIR TEXT</div><div id="tafsirText" style="line-height:1.8;white-space:pre-wrap">Choose a source to load Tafsir.</div></div>
+  <p id="tafsirStatus" role="status" aria-live="polite">Internet connection is required.</p>
+  <button class="tile" onclick="go('reader')">← Back to Quran Reader</button>
+ </div>
+ <div class="panel">
+  <h2>Source availability</h2>
+  <p>Requested reference works: Tafsir Ibn Kathir, Maariful Quran and Tafsir al-Jalalayn. Each is shown only if the live catalogue returns a matching title. The app does not invent source IDs, fabricate commentary, or substitute another book under these names. Confirm the edition, author attribution and language before relying on or publishing a passage.</p>
+ </div>
+</section>
+<section class="page" id="wordbyword">
+ <div class="panel">
+  <h2>Word-by-Word Quran · சொல்லுக்குச் சொல்</h2>
+  <p id="wbwRef">Select an Ayah in Quran Reader to study each word.</p>
+  <label for="wbwLanguage">Word meaning language / மொழி</label>
+  <select id="wbwLanguage"><option value="ta">Tamil · தமிழ்</option><option value="en">English</option></select>
+  <label for="wbwProxy">Secure API proxy URL / பாதுகாப்பான API இணைப்பு</label>
+  <input id="wbwProxy" type="url" placeholder="https://your-domain.example/api/v4">
+  <button class="tile" onclick="saveWbwProxy()">Save API URL</button>
+  <p class="tag">This field must point to your own secure server proxy for Quran Foundation Content API v4. Do not paste API secrets or access tokens into this app.</p>
+  <button class="tile" onclick="loadWordByWord()">Load Words · சொற்களைப் பெறு</button>
+  <p id="wbwStatus" role="status" aria-live="polite">A secure API proxy is required before live word data can be loaded.</p></div>
+ <div class="panel"><div class="tag">WORD-BY-WORD DISPLAY</div><div id="wbwWords" class="grid"><p>Word cards will appear here after data is received from the configured source.</p></div></div>
+ <div class="panel"><h2>Word Details · சொல்லின் விவரம்</h2><div id="wbwDetails">Select a word card to see any available details.</div><audio id="wbwAudio" controls preload="none" style="width:100%;margin-top:10px"></audio></div>
+ <div class="panel"><h2>Grammar & Root · இலக்கணம் மற்றும் வேர்</h2><p id="wbwGrammar">This API integration displays only fields returned by the configured provider. Root-word and grammar analysis will appear only if the provider supplies verified data; no analysis is invented.</p></div>
+ <button class="tile" onclick="go('reader')">← Back to Quran Reader</button>
+</section>
+<section class="page" id="search">
+ <div class="panel">
+  <h2>Advanced Quran Search · குர்ஆன் தேடல்</h2>
+  <p>Search Quran text and available translations. Results depend on Quran.com API availability and the selected search language.</p>
+  <label for="qSearchLanguage">Search language · தேடல் மொழி</label>
+  <select id="qSearchLanguage"><option value="ar">Arabic · العربية</option><option value="ta">Tamil · தமிழ்</option><option value="en" selected>English</option></select>
+  <label for="qSearchInput">Keyword / வார்த்தை</label>
+  <input id="qSearchInput" type="search" maxlength="120" placeholder="Enter Arabic, Tamil or English word" onkeydown="if(event.key==='Enter')searchQuran()">
+  <div class="grid"><button class="tile" onclick="searchQuran()">🔎 Search Quran</button><button class="tile" onclick="clearQuranSearch()">Clear</button></div>
+  <p id="qSearchStatus" role="status" aria-live="polite">Enter a keyword to search.</p>
+ </div>
+ <div class="panel"><h2>Search Results · தேடல் முடிவுகள்</h2><div id="qSearchResults"></div><button class="tile" id="qSearchMore" style="display:none" onclick="loadMoreQuranSearch()">Load More Results</button></div>
+ <div class="panel"><h2>Search History · முந்தைய தேடல்கள்</h2><div id="qSearchHistory">No search history yet.</div><button class="tile" onclick="clearQuranSearchHistory()">Clear Search History</button></div>
+</section>
+<section class="page" id="hifz">
+ <div class="panel">
+  <h2>Hifz & Memorization · மனப்பாடம்</h2>
+  <p>Track your own memorization locally on this device. Mark a verse range as memorized after you have learned it; this tracker does not independently verify memorization.</p>
+  <div class="grid">
+   <div><label for="hifzSurah">Surah number (1–114)</label><input id="hifzSurah" type="number" min="1" max="114" value="1"></div>
+   <div><label for="hifzAyah">Ayah number</label><input id="hifzAyah" type="number" min="1" value="1"></div>
+  </div>
+  <label for="hifzStatusChoice">Learning status</label>
+  <select id="hifzStatusChoice"><option value="memorized">Memorized · மனப்பாடம்</option><option value="learning">Learning · கற்றுக்கொண்டு இருக்கிறேன்</option><option value="revision">Needs revision · மீண்டும் படிக்க வேண்டும்</option></select>
+  <button class="tile" onclick="saveHifzEntry()">＋ Save Hifz Progress</button>
+ </div>
+ <div class="panel">
+  <h2>Daily Hifz Target · தினசரி இலக்கு</h2>
+  <label for="hifzDailyTarget">Target Ayahs per day</label><input id="hifzDailyTarget" type="number" min="1" max="100" value="5">
+  <button class="tile" onclick="saveHifzTarget()">Save Daily Target</button>
+  <p id="hifzDailySummary" role="status" aria-live="polite">Daily target summary will appear here.</p>
+  <div style="height:10px;background:#092820;border-radius:10px;overflow:hidden"><div id="hifzDailyBar" style="height:10px;width:0%;background:var(--gold)"></div></div>
+ </div>
+ <div class="panel">
+  <h2>Memorization Progress · முன்னேற்றம்</h2>
+  <p id="hifzOverallSummary">No memorization progress saved yet.</p>
+  <div id="hifzEntries"></div>
+ </div>
+ <div class="panel">
+  <h2>Revision Schedule · மறுபார்வை அட்டவணை</h2>
+  <p>Saved memorized verses are suggested for revision after 1, 3, 7, 14 and 30 days. You can mark a revision complete to schedule the next review.</p>
+  <div id="hifzRevisionList">No revision items yet.</div>
+ </div>
+ <div class="panel">
+  <h2>Hifz Test Mode · மனப்பாடச் சோதனை</h2>
+  <p>Select a verse. The app loads the Arabic text from AlQuran Cloud and hides it until you reveal the answer. Internet is required.</p>
+  <div class="grid"><div><label for="hifzTestSurah">Surah</label><input id="hifzTestSurah" type="number" min="1" max="114" value="1"></div><div><label for="hifzTestAyah">Ayah</label><input id="hifzTestAyah" type="number" min="1" value="1"></div></div>
+  <button class="tile" onclick="startHifzTest()">Start Test</button>
+  <p id="hifzTestPrompt" role="status" aria-live="polite">Choose a verse and start the test.</p>
+  <div id="hifzTestAnswer" class="panel" style="display:none;text-align:center;font-size:26px;line-height:1.9" dir="rtl"></div>
+  <div class="grid"><button class="tile" onclick="revealHifzAnswer()">Reveal Answer</button><button class="tile" onclick="gradeHifzTest('good')">I remembered</button><button class="tile" onclick="gradeHifzTest('retry')">Need practice</button></div>
+  <p id="hifzTestFeedback" aria-live="polite"></p>
+ </div>
+</section>
+<section class="page" id="dua">
+ <div class="panel"><div class="tag">V24 · HISNUL MUSLIM & DAILY ADHKAR</div><h2>Hisnul Muslim · ஹிஸ்னுல் முஸ்லிம்</h2>
+  <p>Browse morning and evening adhkar, daily duas and other supplications from a trusted, licensed source. This prototype does not invent or bundle dua text; configure a secure HTTPS proxy to load verified Arabic and translations.</p>
+  <label for="duaCategory">Category · வகை</label>
+  <select id="duaCategory"><option value="morning">Morning Adhkar · காலை திக்ர்</option><option value="evening">Evening Adhkar · மாலை திக்ர்</option><option value="daily">Daily Duas · தினசரி துஆக்கள்</option><option value="sleep">Before Sleep · தூங்கும் முன்</option><option value="wake">On Waking · விழித்ததும்</option><option value="prayer">Prayer & Worship · தொழுகை / வணக்கம்</option><option value="all">All categories · அனைத்தும்</option></select>
+  <label for="duaLanguage">Display language</label><select id="duaLanguage"><option value="all">Arabic + Tamil + English</option><option value="ta">Tamil · தமிழ்</option><option value="en">English</option><option value="ar">Arabic · العربية</option></select>
+  <label for="duaProxy">Secure Dua API proxy URL (HTTPS)</label><input id="duaProxy" type="url" placeholder="https://your-domain.example/api/duas">
+  <button class="tile" onclick="saveDuaProxy()">Save proxy URL</button><p id="duaConfigStatus" role="status" aria-live="polite">Proxy not configured. Do not enter private API keys here.</p>
+  <button class="tile" onclick="loadDuaCategory()">Load selected category · துஆக்களைப் பெறு</button><p id="duaLoadStatus" role="status" aria-live="polite"></p>
+ </div>
+ <div class="panel"><h2>Search Duas · துஆ தேடல்</h2><label for="duaQuery">Keyword or title</label><input id="duaQuery" placeholder="Search dua topic / keyword"><button class="tile" onclick="searchDuas()">🔎 Search Duas</button><p id="duaSearchStatus" role="status" aria-live="polite"></p><div id="duaResults"></div></div>
+ <div class="panel"><h2>Dhikr Counter · திக்ர் எண்ணிக்கை</h2><p>Use this counter for your personal tracking. It does not prescribe a count or replace source guidance.</p><div id="dhikrCount" style="font-size:32px;text-align:center;color:var(--gold)">0</div><div class="grid"><button class="tile" onclick="incrementDhikr()">＋ Count</button><button class="tile" onclick="resetDhikr()">↺ Reset</button></div><label for="dhikrTarget">Personal target (optional)</label><input id="dhikrTarget" type="number" min="1" max="10000" value="33" onchange="saveDhikrTarget()"><p id="dhikrStatus" aria-live="polite"></p></div>
+ <div class="panel"><h2>My Dua Progress · எனது முன்னேற்றம்</h2><p id="duaProgressSummary">No dua progress saved yet.</p><div id="duaProgressList"></div></div>
+ <div class="panel"><h2>Saved Duas · சேமித்தவை</h2><div id="duaBookmarks">No saved duas yet.</div></div>
+ <div class="panel"><h2>Audio & Source</h2><p>Audio appears only when the configured source returns an audio URL. Verify the edition, translation, references and licensing before public teaching or distribution.</p></div>
+</section>
+<section class="page" id="hadith">
+ <div class="panel"><div class="tag">V23 · HADITH & ISLAMIC LEARNING</div><h2>Hadith Library · ஹதீஸ் நூலகம்</h2>
+  <p>Browse and search authenticated Hadith collections. Hadith text is not bundled in this prototype; connect a trusted, licensed server proxy to load the original Arabic and selected translations.</p>
+  <label for="hadithCollection">Collection · நூல்</label>
+  <select id="hadithCollection"><option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="nawawi40">40 Hadith an-Nawawi</option></select>
+  <label for="hadithLanguage">Display language</label>
+  <select id="hadithLanguage"><option value="ta">Tamil · தமிழ்</option><option value="en">English</option><option value="ar">Arabic · العربية</option><option value="all">Arabic + Tamil + English</option></select>
+  <label for="hadithProxy">Secure Hadith API proxy URL (HTTPS)</label><input id="hadithProxy" type="url" placeholder="https://your-domain.example/api/hadith">
+  <button class="tile" onclick="saveHadithProxy()">Save proxy URL</button>
+  <p id="hadithConfigStatus" role="status" aria-live="polite">Proxy not configured. Do not enter private API keys here.</p>
+ </div>
+ <div class="panel"><h2>Search Hadith · ஹதீஸ் தேடல்</h2>
+  <label for="hadithQuery">Keyword or Hadith number</label><input id="hadithQuery" placeholder="Search topic / number">
+  <button class="tile" onclick="searchHadith()">🔎 Search</button><p id="hadithSearchStatus" role="status" aria-live="polite"></p><div id="hadithResults"></div>
+ </div>
+ <div class="panel"><h2>Daily Hadith · இன்றைய ஹதீஸ்</h2><button class="tile" onclick="loadDailyHadith()">Load a Hadith</button><div id="dailyHadithResult"></div></div>
+ <div class="panel"><h2>Saved Hadith · சேமித்தவை</h2><div id="hadithBookmarks">No saved Hadith yet.</div></div>
+ <div class="panel"><h2>Source & authenticity</h2><p>Collection labels identify the requested source only. Verify the edition, numbering, grading, translation, copyright and scholarly suitability with the provider before teaching or publishing. This app does not independently authenticate narrations.</p></div>
+</section>
+<section class="page" id="juz">
+ <div class="panel">
+  <h2>Quran Index · குர்ஆன் அட்டவணை</h2>
+  <p>Open Juz, Mushaf page, Ruku, Hizb or Manzil using live verse references from Quran.com API. Internet connection required.</p>
+  <div class="tag">JUZ · 30 PARTS</div><div class="grid" id="juzGrid"></div>
+ </div>
+ <div class="panel">
+  <h2>Mushaf Page · 604 பக்கங்கள்</h2>
+  <label for="pageNumber">Page number (1–604)</label><input id="pageNumber" type="number" min="1" max="604" value="1">
+  <button class="tile" onclick="loadIndex('page')">Open Page</button>
+ </div>
+ <div class="panel">
+  <h2>Ruku · ركوع</h2>
+  <label for="rukuNumber">Ruku number</label><input id="rukuNumber" type="number" min="1" value="1">
+  <button class="tile" onclick="loadIndex('ruku')">Open Ruku</button>
+ </div>
+ <div class="panel">
+  <h2>Hizb · حزب</h2>
+  <label for="hizbNumber">Hizb number (1–60)</label><input id="hizbNumber" type="number" min="1" max="60" value="1">
+  <button class="tile" onclick="loadIndex('hizb')">Open Hizb</button>
+  </div>
+ <div class="panel">
+  <h2>Manzil · منزل</h2>
+  <label for="manzilNumber">Manzil number (1–7)</label><input id="manzilNumber" type="number" min="1" max="7" value="1">
+  <button class="tile" onclick="loadIndex('manzil')">Open Manzil</button>
+ </div>
+ <div class="panel">
+  <h2>Sajdah Markers · ஸஜ்தா குறியீடுகள்</h2>
+  <p>Sajdah indicators are shown only when the live verse metadata provides them. This screen does not guess or create Sajdah positions.</p>
+  <button class="tile" onclick="loadSajdahMarkers()">Load Sajdah References</button>
+ </div>
+ <div class="panel">
+  <h2 id="indexResultsTitle">Selected references</h2>
+  <p id="indexStatus" role="status" aria-live="polite">Choose an index above to load references.</p>
+  <div id="indexResults"></div>
+  <button class="tile" id="indexMore" style="display:none" onclick="loadMoreIndex()">Load More</button>
+ </div>
+</section>
+<section class="page" id="bookmarks">
+ <div class="panel">
+  <h2>My Bookmarks · சேமித்த வசனங்கள்</h2>
+  <p>Save a Surah and Ayah reference. Verified Quran text is not included in this bookmark form.</p>
+  <div class="grid"><button class="tile" onclick="exportStudyData()">⬇ Export My Study Data</button><label class="tile" style="display:block;cursor:pointer">⬆ Import Study Backup <input id="studyBackupFile" type="file" accept="application/json,.json" style="display:block;margin-top:8px" onchange="importStudyData(event)"></label></div>
+  <p id="studyBackupStatus" role="status" aria-live="polite">Bookmarks, notes and progress are stored on this device. Export a backup before changing devices.</p>
+  <label for="bmSurah">Surah number (1–114)</label><input id="bmSurah" type="number" min="1" max="114" placeholder="e.g. 36">
+  <label for="bmAyah">Ayah number</label><input id="bmAyah" type="number" min="1" placeholder="e.g. 1">
+  <button class="tile" onclick="addBookmark()">＋ Save Bookmark</button>
+  <div id="savedList">No saved references yet.</div>
+ </div>
+ <div class="panel">
+  <h2>My Notes · எனது குறிப்புகள்</h2>
+  <label for="noteText">Personal note</label><textarea id="noteText" rows="4" style="width:100%;padding:12px;border-radius:10px;background:#092820;color:white;border:1px solid #c9a85a" placeholder="Write your own study note..."></textarea>
+  <button class="tile" onclick="saveNote()">Save Note</button>
+  <div id="notesList"></div>
+ </div>
+ <div class="panel">
+  <h2>Reading Progress · வாசிப்பு முன்னேற்றம்</h2>
+  <label for="progressSurah">Last Surah number (1–114)</label><input id="progressSurah" type="number" min="1" max="114" placeholder="e.g. 2">
+  <label for="progressAyah">Last Ayah number</label><input id="progressAyah" type="number" min="1" placeholder="e.g. 10">
+  <button class="tile" onclick="saveProgress()">Save Reading Progress</button>
+  <p id="progressDisplay">No reading progress saved.</p>
+ </div>
+</section>
+<section class="page" id="settings"><div class="panel"><h2>Settings · அமைப்புகள்</h2>
+<label for="settingsScript">Arabic script</label><select id="settingsScript" onchange="applyAppSettings()"><option>Uthmani</option><option>IndoPak</option></select>
+<label for="settingsFont">Arabic font size</label><select id="settingsFont" onchange="applyAppSettings()"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+<p>Display options · காட்சித் தேர்வுகள்</p>
+<label><input id="settingArabic" type="checkbox" checked onchange="applyAppSettings()"> Arabic</label><label><input id="settingTranslation" type="checkbox" checked onchange="applyAppSettings()"> Translation</label><label><input id="settingWbw" type="checkbox" onchange="applyAppSettings()"> Word-by-word</label><label><input id="settingTafsir" type="checkbox" onchange="applyAppSettings()"> Tafsir</label>
+<p id="settingsStatus" class="tag" role="status"></p></div></section>
+<section class="page" id="about"><div class="panel"><h2>About</h2><p>MADRASATHUL IKHLAAS is a Quran study app prototype with Tamil and English interface.</p></div></section>
+<section class="page" id="contact"><div class="panel"><h2>Contact · தொடர்புக்கு</h2><p>MADRASATHUL IKHLAAS</p><p>Phone: <a href="tel:7418140608" style="color:var(--gold)">7418140608</a></p></div></section>
+<section class="page" id="profile">
+ <div class="panel">
+  <h2>My Profile · எனது விவரம்</h2>
+  <p>This demo stores your profile only in this browser on this device.</p>
+  <label for="profileName">Name / பெயர்</label><input id="profileName" maxlength="60" placeholder="Enter your name">
+  <label for="profileEmail">Email (optional)</label><input id="profileEmail" type="email" maxlength="120" placeholder="name@example.com">
+  <button class="tile" onclick="saveProfile()">Save Profile · சேமிக்கவும்</button>
+  <p id="profileStatus" role="status" aria-live="polite"></p>
+ </div>
+ <div class="panel">
+  <h2>Google Sign-in</h2>
+  <p>Google authentication is not connected. No Google login button is provided until a secure OAuth client and backend are configured.</p>
+  <h2>Cloud Sync</h2>
+  <p>Cloud backup and cross-device sync are not available yet. Your local profile stays in this browser only.</p>
+  <button class="tile" onclick="clearProfile()">Clear Local Profile</button>
+ </div>
+</section>
+<section class="page" id="kids">
+ <div class="panel"><div class="tag">V31 · KIDS ISLAMIC LEARNING</div><h2>Kids Learning · குழந்தைகளுக்கான இஸ்லாமியக் கல்வி</h2>
+  <p>குழந்தைகள் பெற்றோர் அல்லது ஆசிரியர் வழிகாட்டுதலுடன் கற்கும் பகுதி. உள்ளடக்கத்தைப் புரிந்துகொண்டு, வயதுக்கு ஏற்ற முறையில் கற்றுக்கொள்ள உதவுகிறது.</p>
+  <label for="kidsAge">Age group · வயது பிரிவு</label><select id="kidsAge" onchange="saveKidsPrefs()"><option value="4-6">4–6 years</option><option value="7-9" selected>7–9 years</option><option value="10-12">10–12 years</option></select>
+  <label for="kidsLanguage">Learning language · கற்றல் மொழி</label><select id="kidsLanguage" onchange="saveKidsPrefs()"><option value="ta">Tamil · தமிழ்</option><option value="en">English</option><option value="both" selected>Tamil + English</option></select>
+ </div>
+ <div class="panel"><h2>Arabic Alphabet · அரபி எழுத்துகள்</h2><p>28 அடிப்படை அரபி எழுத்துகளைப் பார்க்கவும். எழுத்தைத் தேர்ந்தெடுத்தால் அதன் பெயர் காட்டப்படும்.</p><div id="kidsAlphabet" class="grid"></div><p id="kidsLetterInfo" role="status" aria-live="polite">ஒரு எழுத்தைத் தேர்ந்தெடுக்கவும்.</p><button class="tile" onclick="markKidsTask('letters')">Mark alphabet practice complete · எழுத்துப் பயிற்சி முடிந்தது</button></div>
+ <div class="panel"><h2>Islamic Stories · இஸ்லாமியக் கதைகள்</h2><p>சரிபார்க்கப்பட்ட நூல் அல்லது ஆசிரியர் வழங்கும் ஆதாரத்துடன் கூடிய கதைகளை மட்டும் இங்கே ஏற்றவும். இந்தச் செயலியில் கதைகள் முன்கூட்டியே சேர்க்கப்படவில்லை.</p>
+  <label for="kidsProxy">Trusted HTTPS Kids Content API URL</label><input id="kidsProxy" type="url" placeholder="https://your-trusted-server.example/api/kids">
+  <button class="tile" onclick="saveKidsProxy()">Save trusted source · சேமி</button>
+  <button class="tile" onclick="loadKidsContent('stories')">Load reviewed stories · கதைகளைப் பெறு</button><p id="kidsStoriesStatus" role="status" aria-live="polite">Trusted source not configured.</p><div id="kidsStories"></div>
+ </div>
+ <div class="panel"><h2>Daily Duas · தினசரி துஆக்கள்</h2><p>அரபி உரை, பொருள், உச்சரிப்பு மற்றும் ஆதாரம் ஆகியவை தேர்ந்தெடுத்த நம்பகமான மூலத்திலிருந்து வர வேண்டும்.</p><button class="tile" onclick="loadKidsContent('duas')">Load reviewed duas · துஆக்களைப் பெறு</button><p id="kidsDuasStatus" role="status" aria-live="polite">Trusted source not configured.</p><div id="kidsDuas"></div></div>
+ <div class="panel"><h2>Kids Quiz · சிறுவர் வினாடி வினா</h2><p>அரபி எழுத்து அடையாளம் காணும் சிறிய பயிற்சி.</p><div id="kidsQuizQuestion">Start the quiz to begin.</div><button class="tile" onclick="startKidsQuiz()">Start / Next Question · தொடங்கு</button><p id="kidsQuizStatus" role="status" aria-live="polite"></p><button class="tile" onclick="markKidsTask('quiz')">Mark quiz practice complete · வினாடி வினா முடிந்தது</button></div>
+ <div class="panel"><h2>Learning Rewards · கற்றல் நட்சத்திரங்கள்</h2><p>இவை ஊக்கத்திற்கான தனிப்பட்ட மதிப்பெண்கள் மட்டுமே; மதிப்பீடு அல்லது மார்க்கச் சான்றிதழ் அல்ல.</p><div id="kidsRewards"></div><div id="kidsTasks"></div><button class="tile" onclick="markKidsTask('story')">Mark reviewed story lesson complete</button><button class="tile" onclick="markKidsTask('dua')">Mark dua learning complete</button></div>
+ <div class="panel"><h2>Parent & Privacy Notes · பெற்றோர் வழிகாட்டுதல்</h2><p>குழந்தைகள் இந்தப் பகுதியை பெற்றோர்/ஆசிரியர் மேற்பார்வையில் பயன்படுத்த வேண்டும். பெயர், புகைப்படம், பிறந்த தேதி, முகவரி அல்லது தொடர்பு விவரங்களை உள்ளிட வேண்டாம். கற்றல் முன்னேற்றம் இந்த உலாவியில் உள்ள சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p><button class="tile" onclick="clearKidsProgress()">Clear kids learning progress · முன்னேற்றத்தை அழி</button><p id="kidsPrivacyStatus" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+<section class="page" id="islamicCalendar">
+ <div class="panel"><div class="tag">V25 · ISLAMIC CALENDAR & PRAYER TIMES</div><h2>Islamic Calendar · இஸ்லாமிய நாட்காட்டி</h2>
+  <p>Prayer times and Hijri date are fetched from AlAdhan. Enter your city and country manually; location access is not required.</p>
+  <label for="prayerCity">City · நகரம்</label><input id="prayerCity" placeholder="e.g. Chennai">
+  <label for="prayerCountry">Country · நாடு</label><input id="prayerCountry" placeholder="e.g. India">
+  <label for="prayerDate">Date · தேதி</label><input id="prayerDate" type="date">
+  <label for="prayerMethod">Calculation method</label><select id="prayerMethod"><option value="1" selected>University of Islamic Sciences, Karachi</option><option value="3">Muslim World League</option><option value="4">Umm Al-Qura University, Makkah</option><option value="5">Egyptian General Authority</option><option value="2">Islamic Society of North America</option><option value="0">Shia Ithna-Ashari</option></select>
+  <button class="tile" onclick="loadPrayerCalendar()">Load Prayer Times & Hijri Date · நேரங்களைப் பெறு</button><p id="prayerStatus" role="status" aria-live="polite">Enter your city and country, then load the timetable.</p>
+ </div>
