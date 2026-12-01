@@ -2,86 +2,249 @@
 <html lang="ta">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MY TAMIL MUSIC - Full 3 Min Songs</title>
+<meta name="theme-color" content="#073b2e">
+<title>MADRASATHUL IKHLAAS · QURAN ONLY</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a3d2b;font-family:system-ui,sans-serif;padding:12px;color:#fff}
-.phone{max-width:420px;margin:auto;background:#0a4a2e;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.top{padding:22px 20px 10px;text-align:center}.top h1{font-size:32px;margin:0;color:#e8c87a}.top p{color:#e8c87a;font-size:13px}
-.search{margin:12px 16px;background:#fff;border-radius:999px;padding:4px 6px;display:flex}.search input{flex:1;border:0;outline:0;padding:10px 12px;border-radius:999px}.search button{border:0;background:#d4af5a;border-radius:999px;padding:10px 16px;font-weight:800}
-.card{background:#fdfbf5;border-radius:26px 26px 0 0;padding:16px;color:#0a4a2e;min-height:600px}
-.cats{display:flex;gap:8px;overflow-x:auto}.cats button{border:1.5px solid #d4af5a;background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;font-weight:700;cursor:pointer}.cats button.active{background:#0a4a2e;color:#e8c87a}
-.song{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}.song img{width:56px;height:56px;border-radius:12px;object-fit:cover}.song b{font-size:14px}.song small{color:#666;font-size:12px}.song .play{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#d4af5a;border:0;font-size:16px}
-.player{position:sticky;bottom:0;background:#0a4a2e;color:#e8c87a;border-radius:18px;padding:12px;margin-top:12px}
-.nav{display:flex;background:#fff;border-top:1px solid #eee;padding:12px 6px}.nav button{flex:1;border:0;background:none;font-size:12px;color:#777}.nav button.active{color:#0a4a2e;font-weight:800}.nav button span{font-size:24px;display:block}
-.page{display:none}.page.active{display:block}
-.panel{background:#fff;border:1.5px solid #d4af5a;border-radius:16px;padding:14px;margin:12px 0}
-.btn{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800}.btn-green{background:#0a4a2e;color:#fff}
-</style>
-</head>
+:root{--bg:#071e19;--panel:#0d3329;--gold:#c9a85a;--text:#f7f1df;--muted:#c5c0ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;padding:16px 16px 100px}
+header{text-align:center;padding:26px 8px 18px}header .mark{font-size:46px;color:var(--gold)}h1{font-size:22px;letter-spacing:1px;margin:8px 0}h2{font-size:20px;color:var(--gold)}
+p{color:var(--muted);line-height:1.55}.panel{background:var(--panel);border:1px solid #c9a85a55;border-radius:18px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#164638;border:1px solid #c9a85a66;border-radius:14px;color:var(--text);padding:16px;text-align:left;min-height:90px}
+.tile b{display:block;margin-bottom:7px}.tile small{color:var(--muted)}
+button{cursor:pointer;font:inherit}.nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#05271f;border-top:1px solid var(--gold);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:7px 0}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--gold);font-weight:bold}
+.page{display:none;max-width:760px;margin:auto}.page.active{display:block}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gold);background:#092820;color:white;margin:8px 0}
+.item{padding:12px;border-bottom:1px solid #ffffff22}.tag{color:var(--gold);font-size:12px}
+.logo{font-size:64px;color:var(--gold);text-align:center}.splash{text-align:center;padding:40px 10px}
+.tajweed .qalqalah{color:#4aa8ff}.tajweed .ikhfa{color:#4cc38a}.tajweed .ghunnah{color:#ff9f43}.tajweed .idgham{color:#b388ff}.tajweed .madd{color:#ff5a5a}
+@media(min-width:700px){.nav{position:static;max-width:760px;margin:20px auto;border:1px solid var(--gold);border-radius:16px}.grid{grid-template-columns:repeat(3,1fr)}body{padding-bottom:20px}}
+</style></head>
 <body>
-<div class="phone">
-<div class="top"><h1>🎵 TAMIL MUSIC</h1><p>Full Songs • 3 Min / 4 Min • No Bakthi</p></div>
-<div class="search"><input id="searchInput" placeholder="🔎 Paadal thedunga..." oninput="renderSongs()"><button onclick="renderSongs()">Search</button></div>
-<div class="card">
-<section class="page active" id="home">
-<h2 style="margin:4px 0">Vanakkam! 🙏 Full Song Kekkalam</h2>
-<p style="font-size:12px;color:#555">YouTube la irundhu Full Song - 30 Sec illa - <b>3 Min Full-a Play aagum</b> - Bakthi Paadal illa</p>
-<div class="cats">
-<button class="active" data-cat="All" onclick="setCat('All')">All</button>
-<button data-cat="Kuthu" onclick="setCat('Kuthu')">💃 Kuthu</button>
-<button data-cat="Melody" onclick="setCat('Melody')">💖 Melody</button>
-<button data-cat="Love" onclick="setCat('Love')">❤️ Love</button>
-<button data-cat="Mass" onclick="setCat('Mass')">🔥 Mass</button>
-</div>
-
-<!-- YOUTUBE PLAYER - FULL SONG -->
-<div class="player">
-<h3 id="nowTitle" style="margin:0">🎵 Paadal Select Pannunga</h3>
-<p id="nowSinger" style="margin:4px 0;font-size:12px;color:#fff">Click pannina - Full 3 Min Song Play aagum</p>
-<div id="ytPlayer" style="border-radius:14px;overflow:hidden;background:#000">
-<iframe id="ytFrame" width="100%" height="220" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-</div>
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="prevSong()" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4af5a;font-weight:800">⏮️ Prev</button><button onclick="nextSong()" style="flex:1;padding:10px;border:0;border-radius:10px;background:#d4af5a;font-weight:800">Next ⏭️</button></div>
-</div>
-
-<div id="songList" style="margin-top:10px"></div>
-
-<div class="panel">
-<h3>➕ Vera Paadal Add Pannunga - Full Song</h3>
-<p style="font-size:12px;color:#555">YouTube la Paadal-a Open panni - Link la irukura ID-a Copy pannunga<br>Ex: youtube.com/watch?v=<b>vxzfsBDx590</b> - Adhula <b>vxzfsBDx590</b> thaan ID</p>
-<input id="newTitle" placeholder="Paadal Name - Ex: Arabic Kuthu">
-<input id="newSinger" placeholder="Paadagar / Movie - Ex: Beast - Vijay">
-<input id="newYtId" placeholder="YouTube ID - Ex: vxzfsBDx590">
-<select id="newCat"><option>Kuthu</option><option>Melody</option><option>Love</option><option>Mass</option></select>
-<button class="btn btn-green" onclick="addSong()">➕ Add Full Song</button>
-<p id="addStatus"></p>
-</div>
-</section>
-<section class="page" id="fav"><h2>❤️ Favourites</h2><div id="favList"></div></section>
-</div>
-<div class="nav"><button class="active" onclick="go('home')">🏠<br>Home</button><button onclick="go('fav')">❤️<br>Favourites</button><button onclick="document.getElementById('newYtId').focus();go('home')">➕<br>Add Song</button></div>
-</div>
 <script>
-let songs=[
-{title:"Vaathi Coming",singer:"Master • Vijay • Anirudh • 3:50 Min",cat:"Kuthu",yt:"vxzfsBDx590"},
-{title:"Aalaporan Tamizhan",singer:"Mersal • Vijay • A.R.Rahman • 5:48 Min",cat:"Mass",yt:"tdGuw4Ynyx0"},
-{title:"Enna Solla Pogirai",singer:"Kandukondain • Shankar Mahadevan • 6:00 Min",cat:"Melody",yt:"5_eAAZ9CgHA"},
-{title:"Arabic Kuthu",singer:"Beast • Vijay • Anirudh • 4:38 Min",cat:"Kuthu",yt:"_8G1CjQJ1v0"},
-{title:"Naa Ready",singer:"Leo • Vijay • Anirudh • 4:08 Min",cat:"Mass",yt:"8MB8Oz8v8YQ"},
-{title:"Munbe Vaa",singer:"Sillunu Oru Kaadhal • Shreya • 5:20 Min",cat:"Love",yt:"0Q2ZxXxK3gE"},
-{title:"Aaluma Doluma",singer:"Vedalam • Ajith • Anirudh • 4:20 Min",cat:"Kuthu",yt:"x3sU1a6KZ5Q"},
-{title:"Kutti Story",singer:"Master • Vijay • Anirudh • 4:30 Min",cat:"Kuthu",yt:"vXZfsBDx590"},
-];
-let _cat='All';let _current=0;let _favs=JSON.parse(localStorage.getItem('tamil_yt_favs')||'[]');
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='fav')renderFavs()}
-function setCat(c){_cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.toggle('active',x.dataset.cat===c));renderSongs()}
-function renderSongs(){let q=(document.getElementById('searchInput').value||'').toLowerCase();let f=songs.filter(s=>{let ok=_cat==='All'||s.cat===_cat;let ok2=(s.title+' '+s.singer).toLowerCase().includes(q);return ok&&ok2});let box=document.getElementById('songList');box.innerHTML=f.map(s=>{let idx=songs.indexOf(s);return '<div class="song" onclick="playSong('+idx+')"><img src="https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg"><div><b>'+s.title+'</b><br><small>'+s.singer+' • FULL SONG ✅</small></div><button class="play" onclick="event.stopPropagation();playSong('+idx+')">▶️</button></div>'}).join('')}
-function playSong(i){_current=i;let s=songs[i];document.getElementById('nowTitle').textContent='🎵 '+s.title+' - FULL SONG';document.getElementById('nowSinger').textContent=s.singer+' • 3 Min Full-a Play aagum';document.getElementById('ytFrame').src='https://www.youtube.com/embed/'+s.yt+'?autoplay=1&rel=0';window.scrollTo(0,0)}
-function nextSong(){_current=(_current+1)%songs.length;playSong(_current)}
-function prevSong(){_current=(_current-1+songs.length)%songs.length;playSong(_current)}
-function addSong(){let t=document.getElementById('newTitle').value.trim(),y=document.getElementById('newYtId').value.trim();if(!t||!y){alert('Paadal Name + YouTube ID podunga');return}let yt=y;if(y.includes('v='))yt=y.split('v=')[1].split('&')[0];if(y.includes('youtu.be/'))yt=y.split('youtu.be/')[1].split('?')[0];songs.push({title:t,singer:document.getElementById('newSinger').value||'Tamil',cat:document.getElementById('newCat').value,yt:yt});document.getElementById('addStatus').textContent='✅ '+t+' Added - Full Song Play aagum';renderSongs()}
-function renderFavs(){document.getElementById('favList').innerHTML='<p>Heart Feature - List la irundhu Play pannunga - Full Song varum.</p>'}
-renderSongs();
+/* QURAN ONLY V47 - 12 Points Full */
+window.MII_API={alquran:'https://api.alquran.cloud/v1',qurancom:'https://api.quran.com/api/v4'};
+window.miiAudioProxyUrl=function(v){return String(v||'');};
+(function(){var nf=window.fetch.bind(window);window.fetch=function(url,init){var s=String(typeof url==='string'?url:(url&&url.url)||url||'');if(s.indexOf('/api-proxy/alquran')===0)s=s.replace('/api-proxy/alquran','https://api.alquran.cloud/v1');if(s.indexOf('/api-proxy/qurancom')===0)s=s.replace('/api-proxy/qurancom','https://api.quran.com/api/v4');return nf(s,init);};})();
 </script>
-</body>
-</html>
+
+<!-- 0. LOGO FIRST PAGE / SPLASH -->
+<section class="page active" id="splash">
+ <div class="splash">
+  <div class="logo">۞</div>
+  <h1>MADRASATHUL IKHLAAS</h1>
+  <p>مدرسة الإخلاص · Quran Learning Companion</p>
+  <p>குர்ஆன் கற்றல் செயலி · Quran Only</p>
+  <button class="tile" style="text-align:center" onclick="go('home')"><b>📖 Start Reading · வாசிக்க தொடங்கு →</b></button>
+ </div>
+</section>
+
+<header><div class="mark">۞</div><h1>MADRASATHUL IKHLAAS</h1><p>Quran Learning Companion · QURAN ONLY</p></header>
+<main>
+<!-- 1. HOME PAGE -->
+<section class="page" id="home">
+ <div class="panel"><div class="tag">WELCOME</div><h2>السلام عليكم</h2><p>Read, learn and reflect — Tamil + English.</p></div>
+ <div class="panel"><h2>Continue Reading</h2><p id="homeProgress">நீங்க எங்க விட்டீங்களோ அங்க இருந்து தொடரும்.</p><button class="tile" onclick="resumeReading()">Continue Reading →</button></div>
+ <div class="panel"><h2>Popular Surahs</h2><p>Yasin · Ar-Rahman · Al-Mulk · Al-Kahf</p></div>
+ <div class="grid">
+  <button class="tile" onclick="go('quran')"><b>📖 114 Surah List</b><small>Number · Peru · Arabic Peru · Ayah Count</small></button>
+  <button class="tile" onclick="go('juz')"><b>📚 Juz List</b><small>1 – 30 Juz</small></button>
+  <button class="tile" onclick="go('bookmarks')"><b>🔖 My Bookmarks</b><small>Saved Ayah - Login Panna Mattum</small></button>
+  <button class="tile" onclick="go('wordbyword')"><b>🔤 Word-by-Word</b><small>Word Click = Audio · Hold = Meaning</small></button>
+  <button class="tile" onclick="go('search')"><b>🔎 Quran Search</b><small>Surah Peru / Number</small></button>
+  <button class="tile" onclick="go('hifz');renderHifz()"><b>🧠 Hifz</b><small>Memorization · மனப்பாடம்</small></button>
+  <button class="tile" onclick="go('settings')"><b>⚙️ Settings</b><small>9. Settings - On/Off</small></button>
+  <button class="tile" onclick="go('profile')"><b>👤 Login / Profile</b><small>11. Google Sign in · Notes · Progress</small></button>
+ </div>
+</section>
+
+<!-- 1 + 2. SURAH LIST + OPEN -->
+<section class="page" id="quran"><div class="panel"><h2>Quran · 114 Surahs</h2>
+ <input id="surahSearch" placeholder="Search Surah peru / Number" oninput="filterSurahs()">
+ <div id="surahList"></div>
+ <label>Surah number (1–114)</label><input id="readSurah" type="number" min="1" max="114" value="1">
+ <label>Ayah number</label><input id="readAyah" type="number" min="1" value="1">
+ <button class="tile" onclick="openReader()">Open Reading Page · வாசிக்க</button>
+</div></section>
+
+<!-- 2 + 3 + 4 + 5 + 6 + 7 + 8 + 10. READER -->
+<section class="page" id="reader">
+ <div class="panel">
+  <h2>Quran Reading · V21</h2><p id="readerRef">Surah 1 · Ayah 1</p>
+  <!-- 2. SURAH INFO CARD -->
+  <div class="panel" id="surahInfoCard"><div class="tag">SURAH INFORMATION</div><h2 id="surahInfoName">Al-Fatihah · الفاتحة</h2><p id="surahInfoMeta">Loading… Meaning · Makki / Madani · Ayah Count</p></div>
+  <div id="bismillahLine" dir="rtl" lang="ar" style="text-align:center;font-size:28px;line-height:2;color:var(--gold)">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <button class="tile" onclick="playFullSurah()">▶ Play Surah Button · Full Surah Audio</button>
+  <!-- 3. READING MODE -->
+  <div class="grid"><button class="tile" onclick="setReadingMode('verse')">Verse-by-Verse · ஒரு Ayah கீழ ஒரு Ayah</button><button class="tile" onclick="setReadingMode('continuous')">Reading · Ayah Ellam Thodarnthu - Book Maathiri</button></div>
+  <p id="readingModeStatus" class="tag">Reading mode: Verse-by-Verse</p>
+  <div id="continuousAyahs" class="panel" hidden></div>
+  <!-- 4. ARABIC -->
+  <label>Arabic Script</label><select id="scriptChoice" onchange="saveReaderPrefs()"><option value="Uthmani">Uthmani Script - Original</option><option value="IndoPak">IndoPak Script - India / Pakistan</option></select>
+  <label>Tajweed Color</label><select id="tajweedChoice" onchange="saveReaderPrefs()"><option value="on">ON - Qalqalah Blue · Ikhfa Green · Ghunnah Orange · Idgham Purple · Madd Red</option><option value="off">OFF</option></select>
+  <label>Arabic Font Size</label><select id="readerFont" onchange="applyReaderFont()"><option value="1">1 · Small</option><option value="2">2</option><option value="3" selected>3 · Medium</option><option value="4">4</option><option value="5">5 · Large</option></select>
+  <label>Font Style</label><select id="fontStyleChoice" onchange="saveReaderPrefs()"><option value="kingfahad">King Fahad</option><option value="uthmantaha">Uthman Taha</option></select>
+  <div class="panel tajweed" style="text-align:center"><div class="tag">ARABIC TEXT</div><div id="arabicPlaceholder" dir="rtl" lang="ar" style="font-size:28px;line-height:2">அரபி வசனத்தைப் பெற இணையத்துடன் இணைக்கவும்.</div></div>
+  <!-- 5. TRANSLATION -->
+  <label>Translation</label><select id="translationChoice" onchange="saveReaderPrefs();loadCurrentAyah()">
+   <option value="en.sahih">English – Sahih International</option>
+   <option value="en.khattab">English – Dr. Mustafa Khattab</option>
+   <option value="en.yusufali">English – Yusuf Ali</option>
+   <option value="ta.jantrust">Tamil – Jan Trust Foundation</option>
+   <option value="ta.baqavi">Tamil – Abdul Hameed Baqavi</option>
+   <option value="en.transliteration">Transliteration – Roman - Bismillahir Rahmanir Raheem</option>
+  </select>
+  <div class="panel"><div class="tag">TRANSLATION</div><p id="translationPlaceholder">Translation will load.</p></div>
+  <!-- 8. AUDIO -->
+  <div class="panel"><h2>🎧 Quran Audio</h2>
+   <label>Reciter / Qari - 20+</label><select id="qariChoice" onchange="saveAudioPrefs()">
+    <option value="ar.alafasy">Mishary Rashid Alafasy</option><option value="ar.husary">Mahmoud Khalil Al-Husary</option><option value="ar.abdulbasit">AbdulBasit AbdulSamad</option><option value="ar.ahmedibnali">Ahmed ibn Ali al-Ajamy</option><option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option><option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option><option value="ar.muhammadjibreel">Muhammad Jibreel</option><option value="ar.abdullahbasfar">Abdullah Basfar</option><option value="ar.saoodshuraym">Saud Ash-Shuraim</option><option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+   </select>
+   <div class="grid"><button class="tile" onclick="playCurrentAyah()">▶ Per Ayah Audio</button><button class="tile" onclick="pauseQuranAudio()">⏸ Pause</button><button class="tile" onclick="skipAudio(-1)">⏮ Prev</button><button class="tile" onclick="skipAudio(1)">⏭ Next</button><button class="tile" onclick="stopQuranAudio()">■ Stop</button></div>
+   <label><input id="repeatAudio" type="checkbox" style="width:auto"> Repeat Ayah - Thirumba Thirumba Kekka</label>
+   <label>Speed</label><select id="audioSpeed" onchange="setAudioSpeed()"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+   <audio id="quranAudio" controls preload="none" style="width:100%"></audio><p id="audioStatus">Select reciter and play.</p>
+  </div>
+  <!-- 10. EXTRA BUTTONS - ORU AYAH KU -->
+  <div class="grid">
+   <button class="tile" onclick="moveAyah(-1)">← Previous Ayah</button><button class="tile" onclick="moveAyah(1)">Next Ayah →</button>
+   <button class="tile" onclick="saveCurrentBookmark()">🔖 Bookmark</button><button class="tile" onclick="copyCurrentAyah()">📋 Copy Ayah</button>
+   <button class="tile" onclick="shareCurrentAyah()">🔗 Share Link</button><button class="tile" onclick="openTafsir()">📖 Tafsir Paar</button>
+   <button class="tile" onclick="openWordByWord()">🔤 Word-by-Word</button><button class="tile" onclick="openLessons()">📚 Layers / Lessons</button>
+  </div>
+ </div>
+</section>
+<!-- PART 2 START -->
+
+<!-- 6. WORD BY WORD -->
+<section class="page" id="wordbyword">
+ <div class="panel"><h2>🔤 Word-by-Word · சொல்லுக்குச் சொல்</h2>
+ <p>Oru Word Click = Antha Word Audio · Oru Word Hold = Antha Word Meaning</p>
+ <p id="readerRef2">Surah 1 · Ayah 1</p>
+ <div id="wbwBox" class="panel" dir="rtl" lang="ar" style="text-align:center;font-size:26px;line-height:2.2">Word-by-Word inge varum…</div>
+ <div id="wbwMeaning" class="panel"><div class="tag">WORD MEANING</div><p id="wbwMeaningText">Oru word-a click / hold pannunga.</p></div>
+ <div class="grid"><button class="tile" onclick="go('reader')">← Back to Reader</button><button class="tile" onclick="loadWordByWord()">🔄 Reload Word-by-Word</button></div>
+ </div>
+</section>
+
+<!-- 7. TAFSIR / VILAKKAM -->
+<section class="page" id="tafsir">
+ <div class="panel"><h2>📖 Tafsir / Vilakkam</h2><p id="tafsirRef">Surah 1 · Ayah 1</p>
+ <label>Tafsir Choice</label><select id="tafsirChoice" onchange="loadTafsir()">
+  <option value="en.ibnkathir">Tafsir Ibn Kathir - Periya Vilakkam</option>
+  <option value="en.maariful">Tafsir Maariful Quran - Sura Vilakkam</option>
+  <option value="en.jalalayn">Tafsir Al-Jalalayn - Chinna Vilakkam</option>
+ </select>
+ <div class="panel"><div class="tag">TAFSIR TEXT</div><p id="tafsirText">Tafsir inge varum… Internet thevai.</p></div>
+ <div class="grid"><button class="tile" onclick="go('reader')">← Back to Reader</button><button class="tile" onclick="loadTafsir()">🔄 Reload Tafsir</button></div>
+ </div>
+</section>
+
+<!-- JU Z + SEARCH + HIFZ + BOOKMARKS -->
+<section class="page" id="juz"><div class="panel"><h2>📚 Juz List · 1 - 30</h2><p>1 la irundhu 30 Juz vara - Oru Juz-a click panna - Adhula irukura Surah open aagum.</p><div id="juzList"></div></div></section>
+<section class="page" id="search"><div class="panel"><h2>🔎 Quran Search</h2><input id="quranSearchInput" placeholder="Arabic · Tamil · English - Thedunga"><button class="tile" onclick="doQuranSearch()">Search →</button><div id="quranSearchResult"></div></div></section>
+<section class="page" id="hifz"><div class="panel"><h2>🧠 Hifz & Memorization</h2><p id="hifzText">Hifz progress inge - Surah / Ayah select panni - Memorize pannunga.</p><div id="hifzBox"></div></div></section>
+<section class="page" id="bookmarks"><div class="panel"><h2>🔖 My Bookmarks</h2><p>Login pannina mattum - Neenga save panna Ayah inge.</p><div id="bookmarkList"></div><button class="tile" onclick="go('reader')">← Back to Reader</button></div></section>
+<section class="page" id="lessons"><div class="panel"><h2>📚 Layers / Lessons</h2><p>Padipukku - Oru Ayah oda Lesson / Notes inge.</p><div id="lessonBox"></div></div></section>
+
+<!-- 9. SETTINGS -->
+<section class="page" id="settings"><div class="panel"><h2>⚙️ Settings</h2>
+ <label><input id="setArabic" type="checkbox" checked style="width:auto"> Arabic On / Off - Arabic mattum venum na</label>
+ <label><input id="setTrans" type="checkbox" checked style="width:auto"> Translation On / Off</label>
+ <label><input id="setWBW" type="checkbox" checked style="width:auto"> Word By Word On / Off</label>
+ <label><input id="setTafsir" type="checkbox" checked style="width:auto"> Tafsir On / Off</label>
+ <label><input id="setTajweed" type="checkbox" checked style="width:auto"> Tajweed Color On / Off</label>
+ <label><input id="setAudioAuto" type="checkbox" style="width:auto"> Audio Auto-Play Next Ayah</label>
+ <button class="tile" onclick="saveSettings()">Save Settings</button><p id="settingsMsg" class="tag"></p>
+</div></section>
+
+<!-- 11. LOGIN / PROFILE -->
+<section class="page" id="profile"><div class="panel"><h2>👤 My Profile - Login Panna Mattum</h2>
+ <p id="profileStatus">Login pannala - Bookmarks / Notes / Progress save aagathu.</p>
+ <button class="tile" onclick="googleLogin()">🔐 Sign in - Google la Login</button>
+ <label>My Notes - Neenga Ezhuthuna Kurippu</label><input id="myNoteInput" placeholder="Oru Ayah pathi kurippu ezhuthunga..."><button class="tile" onclick="saveMyNote()">Save Note</button><div id="myNotesList"></div>
+ <div class="panel"><h2>Progress - Evlo Padicheenga</h2><p id="progressText">Progress inge varum.</p></div>
+</div></section>
+<section class="page" id="about"><div class="panel"><h2>ℹ️ About</h2><p>MADRASATHUL IKHLAAS - Quran Learning Companion - Quran Only App. User navigation stays on this website.</p></div></section>
+
+<!-- 12. FOOTER -->
+<footer style="max-width:760px;margin:20px auto;text-align:center;color:var(--muted)">
+ <div style="color:var(--gold);font-size:18px;font-weight:bold">MADRASATHUL IKHLAAS</div>
+ <p>About · Contact · 7418140608</p>
+ <p>© MADRASATHUL IKHLAAS · Quran Only</p>
+</footer>
+</main>
+
+<!-- BOTTOM NAV - 5 Buttons -->
+<nav class="nav">
+ <button onclick="go('home')" id="nav-home"><span>🏠</span>Home</button>
+ <button onclick="go('quran')" id="nav-quran"><span>📖</span>Quran</button>
+ <button onclick="go('juz')" id="nav-juz"><span>📚</span>Juz</button>
+ <button onclick="go('bookmarks')" id="nav-bookmarks"><span>🔖</span>Bookmarks</button>
+ <button onclick="go('settings')" id="nav-settings"><span>⚙️</span>Settings</button>
+</nav>
+
+<script>
+/* PART 2 JS - Quran Only */
+var currentSurah=1, currentAyah=1, readingMode='verse';
+function go(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active')});var nb=document.getElementById('nav-'+id);if(nb)nb.classList.add('active');window.scrollTo(0,0);if(id==='home')updateHomeProgress();}
+function openReader(){var s=parseInt(document.getElementById('readSurah').value||1);var a=parseInt(document.getElementById('readAyah').value||1);currentSurah=s;currentAyah=a;go('reader');loadCurrentAyah();}
+function resumeReading(){go('reader');loadCurrentAyah();}
+function setReadingMode(m){readingMode=m;document.getElementById('readingModeStatus').textContent='Reading mode: '+(m==='verse'?'Verse-by-Verse':'Continuous Reading');var c=document.getElementById('continuousAyahs');if(c)c.hidden=(m!=='continuous');if(m==='continuous')loadContinuousAyahs();else loadCurrentAyah();}
+function saveReaderPrefs(){try{localStorage.setItem('mii_reader',JSON.stringify({script:document.getElementById('scriptChoice').value,font:document.getElementById('readerFont').value,trans:document.getElementById('translationChoice').value,tajweed:document.getElementById('tajweedChoice').value,fontStyle:document.getElementById('fontStyleChoice').value}))}catch(e){}}
+function applyReaderFont(){var v=document.getElementById('readerFont').value;var map={'1':'20px','2':'24px','3':'28px','4':'34px','5':'42px'};var el=document.getElementById('arabicPlaceholder');if(el)el.style.fontSize=map[v]||'28px';saveReaderPrefs();}
+function saveAudioPrefs(){try{localStorage.setItem('mii_audio',JSON.stringify({qari:document.getElementById('qariChoice').value,repeat:document.getElementById('repeatAudio').checked,speed:document.getElementById('audioSpeed').value}))}catch(e){}}
+function setAudioSpeed(){var a=document.getElementById('quranAudio');if(a)a.playbackRate=parseFloat(document.getElementById('audioSpeed').value||1);saveAudioPrefs();}
+async function loadCurrentAyah(){
+ document.getElementById('readerRef').textContent='Surah '+currentSurah+' · Ayah '+currentAyah;
+ document.getElementById('readerRef2').textContent='Surah '+currentSurah+' · Ayah '+currentAyah;
+ document.getElementById('tafsirRef').textContent='Surah '+currentSurah+' · Ayah '+currentAyah;
+ try{
+  var trans=document.getElementById('translationChoice').value||'en.sahih';
+  var r=await fetch(window.MII_API.alquran+'/ayah/'+currentSurah+':'+currentAyah+'/editions/quran-uthmani,'+trans);
+  var j=await r.json();var arr=j.data||[];
+  var ar=arr[0]||{};var tr=arr[1]||{};
+  var ap=document.getElementById('arabicPlaceholder');if(ap)ap.textContent=ar.text||'Load aagala - Internet paarunga.';
+  var tp=document.getElementById('translationPlaceholder');if(tp)tp.textContent=tr.text||'';
+  var meta=await fetch(window.MII_API.alquran+'/surah/'+currentSurah).then(function(x){return x.json()});
+  if(meta.data){document.getElementById('surahInfoName').textContent=meta.data.englishName+' · '+meta.data.name;document.getElementById('surahInfoMeta').textContent=(meta.data.englishNameTranslation||'')+' · '+(meta.data.revelationType||'')+' · '+meta.data.numberOfAyahs+' Ayahs';}
+  try{localStorage.setItem('mii_last','Surah '+currentSurah+' · Ayah '+currentAyah)}catch(e){}
+  updateHomeProgress();
+ }catch(e){document.getElementById('translationPlaceholder').textContent='Internet illa - Mela try pannunga.';}
+}
+async function loadContinuousAyahs(){try{var r=await fetch(window.MII_API.alquran+'/surah/'+currentSurah+'/quran-uthmani');var j=await r.json();var ayahs=(j.data&&j.data.ayahs)||[];document.getElementById('continuousAyahs').innerHTML=ayahs.map(function(a){return '<div class="item" dir="rtl" lang="ar" style="font-size:26px;line-height:2">'+a.text+' <span style="color:var(--gold)">﴿'+a.numberInSurah+'﴾</span></div>'}).join('');}catch(e){}}
+function moveAyah(d){currentAyah=Math.max(1,currentAyah+d);if(readingMode==='continuous'){loadContinuousAyahs()}else{loadCurrentAyah()}document.getElementById('readAyah').value=currentAyah;}
+function saveCurrentBookmark(){try{var b=JSON.parse(localStorage.getItem('mii_bookmarks')||'[]');b.unshift({s:currentSurah,a:currentAyah,t:new Date().toLocaleString()});localStorage.setItem('mii_bookmarks',JSON.stringify(b));alert('Bookmark Saved - Surah '+currentSurah+' Ayah '+currentAyah)}catch(e){alert('Bookmark Save aagala')}}
+function copyCurrentAyah(){var t=document.getElementById('translationPlaceholder').textContent||'';var a=document.getElementById('arabicPlaceholder').textContent||'';var txt='Surah '+currentSurah+' Ayah '+currentAyah+'\n'+a+'\n'+t;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){alert('Copy aagiduchu 📋')});}
+function shareCurrentAyah(){var url=location.href.split('#')[0]+'#surah-'+currentSurah+'-'+currentAyah;if(navigator.share)navigator.share({title:'MADRASATHUL IKHLAAS',text:'Surah '+currentSurah+' Ayah '+currentAyah,url:url});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert('Link Copy aagiduchu 🔗')});}
+function openTafsir(){go('tafsir');loadTafsir();}
+function openWordByWord(){go('wordbyword');loadWordByWord();}
+function openLessons(){go('lessons');document.getElementById('lessonBox').innerHTML='<div class="item">Surah '+currentSurah+' Ayah '+currentAyah+' - Lesson / Notes - Ithu Padipukku.</div>';}
+async function loadTafsir(){try{var c=document.getElementById('tafsirChoice').value;var url=window.MII_API.alquran+'/ayah/'+currentSurah+':'+currentAyah+'/'+c;var r=await fetch(url);var j=await r.json();var d=j.data||{};document.getElementById('tafsirText').textContent=d.text||'Tafsir kidaikala - Vera Tafsir try pannunga.';}catch(e){document.getElementById('tafsirText').textContent='Internet illa.'}}
+async function loadWordByWord(){try{var r=await fetch(window.MII_API.alquran+'/ayah/'+currentSurah+':'+currentAyah+'/quran-uthmani');var j=await r.json();var txt=(j.data&&j.data.text)||'';var words=txt.split(' ');document.getElementById('wbwBox').innerHTML=words.map(function(w,i){return '<span style="display:inline-block;margin:6px;padding:6px 10px;border:1px solid #c9a85a66;border-radius:10px;cursor:pointer" onclick="wbwClick(this,'+i+')" oncontextmenu="event.preventDefault();wbwHold(this,'+i+');return false;">'+w+'</span>'}).join('');}catch(e){document.getElementById('wbwBox').textContent='Internet illa.'}}
+function wbwClick(el,i){document.getElementById('wbwMeaningText').textContent='Word '+(i+1)+': '+el.textContent+' - Click = Audio - Hold = Meaning - Full meaning ku Tafsir paarunga.';playCurrentAyah();}
+function wbwHold(el,i){document.getElementById('wbwMeaningText').textContent='Word '+(i+1)+': '+el.textContent+' - Meaning - Quran.com la Word-by-Word meaning paakalam.';}
+async function filterSurahs(){try{var q=(document.getElementById('surahSearch').value||'').toLowerCase();var r=await fetch(window.MII_API.alquran+'/surah');var j=await r.json();var list=(j.data||[]).filter(function(s){return !q||String(s.number).includes(q)||s.englishName.toLowerCase().includes(q)||s.name.includes(q)});renderSurahList(list);}catch(e){}}
+function renderSurahList(list){document.getElementById('surahList').innerHTML=list.map(function(s){return '<div class="item" onclick="selectSurah('+s.number+')"><b>'+s.number+'. '+s.englishName+' · '+s.name+'</b> - '+(s.englishNameTranslation||'')+' - '+s.numberOfAyahs+' Ayahs</div>'}).join('');}
+function selectSurah(n){document.getElementById('readSurah').value=n;currentSurah=n;currentAyah=1;openReader();}
+function renderHifz(){document.getElementById('hifzBox').innerHTML='<div class="item">Surah '+currentSurah+' Ayah '+currentAyah+' - Hifz Mode - Repeat Audio ON panni - Memorize pannunga.</div>';}
+function doQuranSearch(){var q=document.getElementById('quranSearchInput').value||'';document.getElementById('quranSearchResult').innerHTML='<div class="item">Search: '+q+' - Full search ku AlQuran Cloud Search API use pannalam.</div>';}
+function updateHomeProgress(){try{var l=localStorage.getItem('mii_last')||'Innum start pannala';document.getElementById('homeProgress').textContent=l;var b=JSON.parse(localStorage.getItem('mii_bookmarks')||'[]');var bl=document.getElementById('bookmarkList');if(bl)bl.innerHTML=b.length?b.map(function(x){return '<div class="item">Surah '+x.s+' Ayah '+x.a+' - '+x.t+'</div>'}).join(''):'<p>Innum Bookmark illa.</p>';document.getElementById('progressText').textContent='Bookmarks: '+b.length+' · Last: '+l;}catch(e){}}
+function saveSettings(){try{localStorage.setItem('mii_settings',JSON.stringify({arabic:document.getElementById('setArabic').checked,trans:document.getElementById('setTrans').checked,wbw:document.getElementById('setWBW').checked,tafsir:document.getElementById('setTafsir').checked}));document.getElementById('settingsMsg').textContent='Settings Saved ✅';}catch(e){}}
+function googleLogin(){alert('Google Login - Ithu Demo - Real Google Sign-In ku Firebase / Google Cloud setup thevai. Login pannina Bookmarks / Notes save aagum.');document.getElementById('profileStatus').textContent='Login Demo - Real setup pannina - Bookmarks save aagum.';}
+function saveMyNote(){var v=document.getElementById('myNoteInput').value||'';if(!v)return;try{var n=JSON.parse(localStorage.getItem('mii_notes')||'[]');n.unshift({s:currentSurah,a:currentAyah,t:v});localStorage.setItem('mii_notes',JSON.stringify(n));document.getElementById('myNoteInput').value='';renderNotes();}catch(e){}}
+function renderNotes(){try{var n=JSON.parse(localStorage.getItem('mii_notes')||'[]');document.getElementById('myNotesList').innerHTML=n.map(function(x){return '<div class="item">Surah '+x.s+' Ayah '+x.a+' - '+x.t+'</div>'}).join('');}catch(e){}}
+/* Audio */
+function getAudioUrl(){var q=document.getElementById('qariChoice').value||'ar.alafasy';return window.MII_API.alquran+'/ayah/'+currentSurah+':'+currentAyah+'/'+q;}
+async function playCurrentAyah(){try{var r=await fetch(getAudioUrl());var j=await r.json();var a=document.getElementById('quranAudio');a.src=j.data.audio||'';a.playbackRate=parseFloat(document.getElementById('audioSpeed').value||1);a.play();document.getElementById('audioStatus').textContent='Playing Surah '+currentSurah+' Ayah '+currentAyah;}catch(e){document.getElementById('audioStatus').textContent='Audio load aagala - Internet paarunga.'}}
+async function playFullSurah(){try{var q=document.getElementById('qariChoice').value||'ar.alafasy';var r=await fetch(window.MII_API.alquran+'/surah/'+currentSurah+'/'+q);var j=await r.json();var ayahs=(j.data&&j.data.ayahs)||[];if(!ayahs.length)return;var a=document.getElementById('quranAudio');var idx=0;function playIdx(i){if(i>=ayahs.length)return;a.src=ayahs[i].audio;a.play();document.getElementById('audioStatus').textContent='Playing Surah '+currentSurah+' Ayah '+(i+1);}a.onended=function(){idx++;if(document.getElementById('repeatAudio').checked&&idx>0){playIdx(idx-1);return;}playIdx(idx);};playIdx(0);}catch(e){}}
+function pauseQuranAudio(){document.getElementById('quranAudio').pause();}
+function stopQuranAudio(){var a=document.getElementById('quranAudio');a.pause();a.currentTime=0;}
+function skipAudio(d){moveAyah(d);playCurrentAyah();}
+function downloadCurrentAudio(){playCurrentAyah();alert('Download - Audio Player la 3-dot la Download pannalam - Browser support poruthu.');}
+function initJuz(){var el=document.getElementById('juzList');if(!el)return;var h='';for(var i=1;i<=30;i++){h+='<div class="item" onclick="go(\'quran\')">Juz '+i+' - Click panni Surah select pannunga</div>';}el.innerHTML=h;}
+initJuz();filterSurahs();updateHomeProgress();renderNotes();loadCurrentAyah();
+</script>
+</body></html>
+<!-- PART 2 END -->
