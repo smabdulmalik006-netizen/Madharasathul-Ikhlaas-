@@ -449,5 +449,71 @@ body.quranOpen{padding-bottom:150px}
 })();
 </script>
 <!-- PART 4 END -->
+ <!-- PART 5 - GREEN MATTUM + RED SYMBOL MATTUM - WORD VENDAAM -->
+<style>
+/* RED MARK - Keela Nav + Quran Footer - Symbol Mattum - Word Hide */
+.nav button{
+  font-size:0 !important; /* Word-a maraikuthu */
+  line-height:0;
+  padding:10px 0 8px !important;
+}
+.nav button span{
+  font-size:26px !important; /* Symbol mattum perusa */
+  line-height:1;
+  margin:0 !important;
+  display:block;
+}
+.quranFooter .footTitle{
+  font-size:0 !important; /* Footer Title Word Hide */
+}
+.quranFooter .footTitle #quranFootSurah{
+  font-size:12px !important; /* Surah 1 mattum kaatum - Word illa */
+  color:#c9a85a;
+  display:block;
+}
+.quranFooter button{
+  font-size:0 !important; /* Word Hide */
+  padding:10px 2px !important;
+}
+.quranFooter button span{
+  font-size:24px !important; /* Symbol mattum */
+  margin:0 !important;
+}
+/* GREEN MARK - Mela Ullathu Mattum - Apdiye Irukum - Vera Edhuvum Add Pannala */
+#reader .panel{ display:block; }
+</style>
+
+<script>
+/* PART 5 JS - Footer / Nav Word-a Remove pannu - Symbol mattum */
+(function(){
+  // Nav la Word-a eduthudalam - Symbol mattum vaikalam
+  document.querySelectorAll('.nav button').forEach(function(b){
+    var s = b.querySelector('span');
+    if(s){
+      // Button la Symbol mattum vaikiren - Word-a thookuren
+      b.innerHTML = '';
+      b.appendChild(s);
+    }
+  });
+  // Quran Footer la - Word-a eduthudalam
+  document.querySelectorAll('#quranFooter button').forEach(function(b){
+    var s = b.querySelector('span');
+    if(s){
+      b.innerHTML = '';
+      b.appendChild(s);
+    }
+  });
+  // Footer Title la - "QURAN - Features" Word-a eduthudalam - Surah mattum
+  var ft = document.querySelector('.quranFooter .footTitle');
+  if(ft){
+    var surv = document.getElementById('quranFootSurah');
+    if(surv){
+      ft.innerHTML = '';
+      ft.appendChild(surv);
+    }
+  }
+})();
+</script>
+<!-- PART 5 END -->
 </body></html>
 <!-- PART 2 END -->
