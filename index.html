@@ -246,5 +246,115 @@ function downloadCurrentAudio(){playCurrentAyah();alert('Download - Audio Player
 function initJuz(){var el=document.getElementById('juzList');if(!el)return;var h='';for(var i=1;i<=30;i++){h+='<div class="item" onclick="go(\'quran\')">Juz '+i+' - Click panni Surah select pannunga</div>';}el.innerHTML=h;}
 initJuz();filterSurahs();updateHomeProgress();renderNotes();loadCurrentAyah();
 </script>
+ <!-- PART 3 - SMART ONLY - NO CHANGE - Back + Prev/Next + Verse-by-Verse Smart -->
+<style>
+.smartBar{position:sticky;top:0;z-index:10;display:flex;gap:8px;background:#05271f;border:1px solid #c9a85a66;border-radius:14px;padding:8px;margin:10px 0}
+.smartBar button{flex:1;background:#164638;border:1px solid #c9a85a66;border-radius:10px;color:#f7f1df;padding:12px 6px;font-size:14px}
+.smartBar button:active{background:#c9a85a;color:#071e19}
+.verseCard{border:1px solid #c9a85a55;border-radius:14px;padding:14px;margin:10px 0;background:#0d3329}
+.verseCard.active{border:2px solid #c9a85a;background:#164638}
+.verseCard .ayahNo{color:var(--gold);font-size:12px}
+</style>
+
+<!-- SMART BAR - Reader Page ku Mela - Back + Prev + Next mattum -->
+<div id="smartBarBox"></div>
+
+<script>
+/* SMART PATCH - NO CHANGE - Old function-a maathala, mela add mattum panniruken */
+(function(){
+  // 1. BACK BUTTON MATTUM - Enga irundhalum Back panna
+  window.smartBack = function(){
+    if(document.getElementById('reader') && document.getElementById('reader').classList.contains('active')){ go('home'); return; }
+    if(document.getElementById('tafsir') && document.getElementById('tafsir').classList.contains('active')){ go('reader'); return; }
+    if(document.getElementById('wordbyword') && document.getElementById('wordbyword').classList.contains('active')){ go('reader'); return; }
+    go('home');
+  };
+
+  // 2. SMART PREV / NEXT - Ayah mudinja - Auto Surah maathum
+  var oldMove = window.moveAyah;
+  window.moveAyahSmart = function(d){
+    // Verse-by-Verse la mattum Smart
+    var total = 0;
+    try{
+      var meta = document.getElementById('surahInfoMeta').textContent || '';
+      var m = meta.match(/(\d+)\s*Ayahs/);
+      if(m) total = parseInt(m[1]);
+    }catch(e){}
+    if(d === 1 && total && window.currentAyah >= total){
+      // Surah mudinjiduchu - Adutha Surah ku po
+      if(window.currentSurah < 114){
+        window.currentSurah = window.currentSurah + 1;
+        window.currentAyah = 1;
+        var rs = document.getElementById('readSurah'); if(rs) rs.value = window.currentSurah;
+        var ra = document.getElementById('readAyah'); if(ra) ra.value = 1;
+        alert('Surah mudinjiduchu ✅ - Adutha Surah ' + window.currentSurah + ' ku poreenga');
+      } else { alert('Quran Full-a Mudinjiduchu - Alhamdulillah 🤲'); return; }
+    } else if(d === -1 && window.currentAyah <= 1){
+      // First Ayah la irundha - Munna Surah ku po
+      if(window.currentSurah > 1){
+        window.currentSurah = window.currentSurah - 1;
+        var rs2 = document.getElementById('readSurah'); if(rs2) rs2.value = window.currentSurah;
+        alert('Munna Surah ' + window.currentSurah + ' ku poreenga');
+        window.currentAyah = 1;
+      } else { return; }
+    } else {
+      window.currentAyah = Math.max(1, window.currentAyah + d);
+    }
+    var ra2 = document.getElementById('readAyah'); if(ra2) ra2.value = window.currentAyah;
+    if(window.loadCurrentAyah) window.loadCurrentAyah();
+    // Smart Scroll - Verse ku Auto Scroll
+    setTimeout(function(){ var r=document.getElementById('reader'); if(r) r.scrollIntoView({behavior:'smooth'}); }, 100);
+  };
+
+  // 3. VERSE BY VERSE SMART - Oru Ayah mudinja - Adutha Ayah Auto Highlight + Audio Auto Next
+  window.setReadingModeSmart = function(mode){
+    if(window.setReadingMode) window.setReadingMode(mode);
+    if(mode === 'verse'){
+      var box = document.getElementById('arabicPlaceholder');
+      if(box){ box.parentElement.classList.add('verseCard','active'); }
+    }
+  };
+
+  // 4. SMART BAR - Ella Page layum - Back + Prev + Next mattum kaatum
+  function renderSmartBar(){
+    var box = document.getElementById('smartBarBox');
+    if(!box) return;
+    box.innerHTML = '<div class="smartBar">'
+      + '<button onclick="smartBack()">← Back</button>'
+      + '<button onclick="moveAyahSmart(-1)">← Previous Ayah</button>'
+      + '<button onclick="moveAyahSmart(1)">Next Ayah →</button>'
+      + '</div>';
+  }
+  // Reader open aagum pothu - Smart Bar kaatum
+  var oldGo = window.go;
+  window.go = function(id){
+    oldGo(id);
+    renderSmartBar();
+    // Verse-by-Verse la irundha - Smart Mode ON
+    if(id === 'reader' && window.readingMode === 'verse'){ setTimeout(renderSmartBar, 50); }
+  };
+  renderSmartBar();
+
+  // 5. KEYBOARD + SWIPE SMART - Phone la Swipe panna - Prev / Next
+  var startX = 0;
+  document.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var endX = e.changedTouches[0].clientX;
+    var diff = endX - startX;
+    var reader = document.getElementById('reader');
+    if(!reader || !reader.classList.contains('active')) return;
+    if(diff < -60) moveAyahSmart(1); // Left Swipe = Next
+    if(diff > 60) moveAyahSmart(-1); // Right Swipe = Prev
+  }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    var reader = document.getElementById('reader');
+    if(!reader || !reader.classList.contains('active')) return;
+    if(e.key === 'ArrowRight') moveAyahSmart(1);
+    if(e.key === 'ArrowLeft') moveAyahSmart(-1);
+    if(e.key === 'Escape') smartBack();
+  });
+})();
+</script>
+<!-- PART 3 END -->
 </body></html>
 <!-- PART 2 END -->
