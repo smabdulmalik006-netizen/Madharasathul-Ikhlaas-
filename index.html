@@ -356,5 +356,98 @@ initJuz();filterSurahs();updateHomeProgress();renderNotes();loadCurrentAyah();
 })();
 </script>
 <!-- PART 3 END -->
+ <!-- PART 4 - QURAN CLICK PANNA - FOOTER LA FEATURES - NO CHANGE -->
+<style>
+.quranFooter{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#05271f;border-top:2px solid #c9a85a;padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:none}
+.quranFooter.show{display:block}
+.quranFooter .footTitle{ text-align:center;color:#c9a85a;font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:6px}
+.quranFooter .footGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:760px;margin:auto}
+.quranFooter button{border:0;background:#164638;color:#f7f1df;border:1px solid #c9a85a66;border-radius:12px;padding:9px 2px;font-size:11px;cursor:pointer}
+.quranFooter button span{display:block;font-size:19px;margin-bottom:2px}
+.quranFooter button.active{background:#c9a85a;color:#071e19;font-weight:bold}
+.quranFooter .footRow2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:760px;margin:6px auto 0}
+body.quranOpen{padding-bottom:150px}
+@media(min-width:700px){.quranFooter .footGrid{grid-template-columns:repeat(5,1fr)}}
+</style>
+
+<!-- QURAN FOOTER - Quran Click panna mattum varum -->
+<div id="quranFooter" class="quranFooter">
+  <div class="footTitle">📖 QURAN · <span id="quranFootSurah">Surah 1</span> — Features</div>
+  <div class="footGrid">
+    <button onclick="qFooterGo('reader','reader')"><span>📖</span>Reading</button>
+    <button onclick="qFooterGo('juz','juz')"><span>📚</span>Juz</button>
+    <button onclick="qFooterGo('search','search')"><span>🔎</span>Search</button>
+    <button onclick="qFooterGo('wordbyword','wordbyword')"><span>🔤</span>Word-by-Word</button>
+    <button onclick="qFooterGo('tafsir','tafsir')"><span>📖</span>Tafsir</button>
+  </div>
+  <div class="footRow2">
+    <button onclick="qFooterGo('hifz','hifz')"><span>🧠</span>Hifz</button>
+    <button onclick="qFooterGo('bookmarks','bookmarks')"><span>🔖</span>Bookmarks</button>
+    <button onclick="qFooterGo('settings','settings')"><span>⚙️</span>Settings</button>
+    <button onclick="qFooterBack()"><span>←</span>Back / Home</button>
+  </div>
+</div>
+
+<script>
+/* PART 4 - QURAN FOOTER SMART - Old code-a thodala */
+(function(){
+  var qFooter = document.getElementById('quranFooter');
+  window.qFooterGo = function(page, navId){
+    if(window.go) window.go(page);
+    // Footer la Active Button-a kaatu
+    qFooter.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
+    // Click panna button-a active pannu - simple
+    if(page==='wordbyword' && window.openWordByWord) window.openWordByWord();
+    if(page==='tafsir' && window.openTafsir) window.openTafsir();
+    if(page==='hifz' && window.renderHifz) window.renderHifz();
+    updateQuranFooterText();
+  };
+  window.qFooterBack = function(){ hideQuranFooter(); if(window.go) window.go('home'); };
+  function showQuranFooter(){
+    if(!qFooter) return;
+    qFooter.classList.add('show');
+    document.body.classList.add('quranOpen');
+    updateQuranFooterText();
+  }
+  function hideQuranFooter(){
+    if(!qFooter) return;
+    qFooter.classList.remove('show');
+    document.body.classList.remove('quranOpen');
+  }
+  function updateQuranFooterText(){
+    var el = document.getElementById('quranFootSurah');
+    if(el){
+      var s = (typeof window.currentSurah !== 'undefined' ? window.currentSurah : 1);
+      var a = (typeof window.currentAyah !== 'undefined' ? window.currentAyah : 1);
+      el.textContent = 'Surah ' + s + ' · Ayah ' + a;
+    }
+  }
+  window.updateQuranFooterText = updateQuranFooterText;
+  // Quran-a Click panna - Footer varanum - Old go()-a maathama - mela wrap pannrom
+  var oldGo2 = window.go;
+  window.go = function(id){
+    oldGo2(id);
+    // Quran related page na - Footer kaatu - Illana - Mara
+    var quranPages = ['quran','reader','juz','search','wordbyword','tafsir','hifz','bookmarks','lessons','settings'];
+    if(quranPages.indexOf(id) !== -1){
+      showQuranFooter();
+    } else {
+      hideQuranFooter();
+    }
+    // Reader la - Surah text-a update pannu
+    setTimeout(updateQuranFooterText, 100);
+  };
+  // Quran Tile / Surah Select panna - Footer varanum
+  var oldOpenReader = window.openReader;
+  if(oldOpenReader){
+    window.openReader = function(){ oldOpenReader(); showQuranFooter(); };
+  }
+  var oldSelect = window.selectSurah;
+  if(oldSelect){
+    window.selectSurah = function(n){ oldSelect(n); showQuranFooter(); };
+  }
+})();
+</script>
+<!-- PART 4 END -->
 </body></html>
 <!-- PART 2 END -->
